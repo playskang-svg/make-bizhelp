@@ -30,8 +30,9 @@ a{color:inherit;text-decoration:none}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-size:24px;font-weight:900;letter-spacing:-.5px;background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{font-size:12px;letter-spacing:.18em;margin-left:8px;color:var(--mut);-webkit-text-fill-color:var(--mut);font-weight:700}
-.nav{display:flex;align-items:center;gap:28px;font-size:16px;color:#cbd5e1;font-weight:600}
+.nav{display:flex;align-items:center;gap:16px;font-size:15px;color:#cbd5e1;font-weight:600}
 .nav a:hover{color:#fff}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:#fff;font-size:23px;cursor:pointer}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:var(--gr);color:#fff!important;font-weight:800;box-shadow:0 8px 28px rgba(0,153,255,.35);transition:transform .2s,box-shadow .2s}
 .pill:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,190,255,.5)}
 /* hero slider */
@@ -174,10 +175,10 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 .fbot small{display:block;color:var(--mut);font-size:12.5px;line-height:1.9}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-@media (max-width:1100px){.side{display:none}}
+@media (max-width:1100px){.side{display:none}.nav-toggle{display:inline-flex}.nav{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 24px 24px;background:#080d24;border-bottom:1px solid var(--line2);box-shadow:0 16px 30px rgba(0,0,0,.3);flex-direction:column;align-items:stretch;gap:4px}.nav.open{display:flex}.nav a{display:block;padding:10px 12px}.nav .pill{justify-content:center;margin-top:8px}}
 @media (max-width:900px){.mods{grid-template-columns:1fr 1fr}.apply{grid-template-columns:1fr}.qrwrap{display:none}.tracks{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr}}
 @media (max-width:640px){
- .nav a:not(.pill){display:none}.hd .wrap{height:62px}.logo{font-size:21px}.pill{padding:9px 16px;font-size:14px}
+ .hd .wrap{height:62px}.nav{top:62px}.logo{font-size:21px}.pill{padding:9px 16px;font-size:14px}
  .hero{height:500px}.eyebrow{font-size:18px;margin-bottom:18px}.hero .sub br{display:none}.arr{display:none}
  section{padding:68px 0}.mods{grid-template-columns:1fr}.f2,.seg{grid-template-columns:1fr}form,.cal{padding:20px 16px}
  .g{gap:5px}.g .d{font-size:15px;padding-top:8px;border-radius:9px}.g .w{font-size:14px}.cal .ch b{font-size:19px}
@@ -190,7 +191,8 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 
 <header class="hd"><div class="wrap">
 <a class="logo" href="/">애드블스<small>MAKE</small></a>
-<nav class="nav"><a href="#services">서비스</a><a href="#schedule">교육일정</a><a href="#tracks">두 가지 방식</a><a class="pill" href="#apply">💬 문의</a></nav>
+<button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false">☰</button>
+<nav class="nav" id="main-nav" aria-label="메인 메뉴"><a href="#services">서비스</a><a href="#schedule">교육일정</a><a href="#tracks">두 가지 방식</a><a href="https://landing.bizhelp.kr/">랜딩페이지(영업도구) 만들기</a><a href="https://make.tipspedia.kr/">내 사업에 최적화된 AI홈페이지 만들기</a><a class="pill" href="#apply">💬 문의</a></nav>
 </div></header>
 
 <div class="hero" id="hero">
@@ -335,6 +337,9 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  var navButton = $('nav-toggle'), nav = $('main-nav');
+  navButton.onclick = function(){ var open = nav.classList.toggle('open'); navButton.setAttribute('aria-expanded', String(open)); navButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); navButton.setAttribute('aria-expanded', 'false'); navButton.setAttribute('aria-label', '메뉴 열기'); }); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 리빌
   if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 }); document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); }); }
