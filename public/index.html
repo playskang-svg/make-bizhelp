@@ -47,6 +47,11 @@ a{color:inherit;text-decoration:none}
 .slide.s2 .bg{background-position:right center;filter:hue-rotate(-18deg) saturate(1.1)}
 .slide .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,22,.96) 0%,rgba(4,7,22,.83) 42%,rgba(4,7,22,.35) 75%,rgba(4,7,22,.58) 100%),linear-gradient(0deg,rgba(6,10,30,.92),transparent 45%)}
 .slide .in{position:relative;padding:0 24px;max-width:1120px;margin:0 auto;width:100%}
+.slide .in>*{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.slide.on .in>*{opacity:1;transform:translateY(0)}
+.slide.on .in>*:nth-child(2){transition-delay:.12s}
+.slide.on .in>*:nth-child(3){transition-delay:.24s}
+.slide.on .in>*:nth-child(4){transition-delay:.36s}
 .eyebrow{display:inline-block;font-size:26px;font-weight:900;color:var(--cy);letter-spacing:-.3px;position:relative;padding-bottom:14px;margin-bottom:26px}
 .eyebrow:after{content:"";position:absolute;left:0;bottom:0;width:58px;height:6px;border-radius:6px;background:var(--cy)}
 .hero h1,.hero .h1{margin:0 0 22px;font-size:clamp(44px,7.2vw,92px);line-height:1.05;letter-spacing:-2.5px;font-weight:900}
@@ -190,12 +195,12 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 @media (max-width:900px){.landing-preview-card{grid-template-columns:1fr}.landing-preview-image{min-height:0;aspect-ratio:960/518}.landing-preview-copy{padding:28px}}
 @media (max-width:640px){
  .hd .wrap{height:62px}.nav{top:62px}.logo{font-size:21px}.pill{padding:9px 16px;font-size:14px}
- .hero{height:500px}.eyebrow{font-size:18px;margin-bottom:18px}.hero .sub br{display:none}.arr{display:none}
+ .hero{height:560px}.slide .ov{background:linear-gradient(90deg,rgba(4,7,22,.88),rgba(4,7,22,.64)),linear-gradient(0deg,rgba(4,7,22,.86),transparent 65%)}.eyebrow{font-size:18px;margin-bottom:18px}.hero .sub br{display:none}.arr{display:none}
  section{padding:68px 0}.mods{grid-template-columns:1fr}.f2,.seg{grid-template-columns:1fr}form,.cal{padding:20px 16px}
  .g{gap:5px}.g .d{font-size:15px;padding-top:8px;border-radius:9px}.g .w{font-size:14px}.cal .ch b{font-size:19px}
  .btn.big{padding:16px 30px;font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.hero-film{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.slide .in>*{opacity:1;transform:none}.hero-film{display:none}}
 </style>
 <link rel="canonical" href="https://make.bizhelp.kr/"><meta name="robots" content="noindex, nofollow"><meta property="og:locale" content="ko_KR"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"애드블스","alternateName":"애드블스 메이크","url":"https://make.bizhelp.kr/","telephone":"+82-10-5516-0301","email":"cosmos0302@kakao.com","founder":{"@type":"Person","name":"박서희"},"taxID":"479-93-02093"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI 에이전트 마케팅 자동화 구축·교육","serviceType":"마케팅 자동화 구축 및 교육","provider":{"@type":"Organization","name":"애드블스","url":"https://make.bizhelp.kr/"},"areaServed":{"@type":"Country","name":"대한민국"},"description":"검색 노출 사이트 자동 생성, 콘텐츠 자동 발행, 상담 접수 자동화를 기업 맞춤으로 구축하거나 직접 만드는 법을 교육합니다."}</script></head>
 <body>
@@ -207,7 +212,7 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 </div></header>
 
 <div class="hero" id="hero">
- <video class="hero-film" autoplay muted loop playsinline preload="metadata" poster="/img/hero.webp" aria-hidden="true"><source src="/img/hero-motion.mp4" type="video/mp4"></video>
+ <video class="hero-film" autoplay muted loop playsinline preload="metadata" poster="/img/hero.webp" aria-hidden="true"><source media="(max-width: 640px)" src="/img/hero-cinematic-mobile.mp4" type="video/mp4"><source src="/img/hero-cinematic-desktop.mp4" type="video/mp4"></video>
  <div class="slide s1 on"><div class="bg"></div><div class="ov"></div><div class="in">
   <span class="eyebrow">ADBLES · 애드블스 메이크</span>
   <h1>AI 마케팅<br><em>자동화 구축</em></h1>
