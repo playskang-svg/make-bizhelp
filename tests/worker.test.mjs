@@ -1,0 +1,80 @@
+import test, { mock } from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker.js';
+
+const origin = 'https://make.bizhelp.kr';
+
+function environment(allow = true) {
+  return {
+    ANTHROPIC_API_KEY: 'test-key-never-deployed',
+    CHAT_RATE_LIMITER: { limit: async () => ({ success: allow }) },
+    ASSETS: { fetch: async () => new Response('<h1>page</h1>', { headers: { 'content-type': 'text/html' } }) },
+  };
+}
+
+function request(body, headers = {}) {
+  return new Request(`${origin}/api/chat`, {
+    method: 'POST',
+    headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.1', ...headers },
+    body: JSON.stringify(body),
+  });
+}
+
+test('static pages remain indexable and old paths redirect to canonical URLs', async () => {
+  const env = environment();
+  const page = await worker.fetch(new Request(`${origin}/`), env);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('x-robots-tag'), null);
+  for (const [oldPath, newPath] of [['/automation.html', '/automation'], ['/privacy/', '/privacy']]) {
+    const response = await worker.fetch(new Request(`${origin}${oldPath}`), env);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), `${origin}${newPath}`);
+  }
+  const tracked = await worker.fetch(new Request(`${origin}/automation.html?utm_source=partner`), env);
+  assert.equal(tracked.headers.get('location'), `${origin}/automation?utm_source=partner`);
+});
+
+test('chat refuses unconfigured, cross-origin, malformed and oversized requests', async () => {
+  assert.equal((await worker.fetch(request({ message: '안녕하세요' }), { ASSETS: environment().ASSETS })).status, 503);
+  const env = environment();
+  assert.equal((await worker.fetch(request({ message: '안녕하세요' }, { origin: 'https://evil.example' }), env)).status, 403);
+  assert.equal((await worker.fetch(request({ message: '안녕하세요', history: [{ role: 'assistant', content: 'bad' }] }), env)).status, 400);
+  assert.equal((await worker.fetch(request({ message: '가'.repeat(601) }), env)).status, 400);
+  assert.equal((await worker.fetch(request({ message: '가'.repeat(12_001) }), env)).status, 413);
+  assert.equal((await worker.fetch(request({ message: '안녕하세요' }), environment(false))).status, 429);
+});
+
+test('chat sends bounded business context to Anthropic and returns text without secrets', async () => {
+  const upstream = mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'https://api.anthropic.com/v1/messages');
+    assert.equal(options.headers.authorization, 'Bearer test-key-never-deployed');
+    const payload = JSON.parse(options.body);
+    assert.match(payload.system, /비즈헬프 메이크/);
+    assert.match(payload.system, /견적/);
+    assert.deepEqual(payload.messages, [{ role: 'user', content: '견적 업무를 자동화하고 싶습니다' }]);
+    assert.ok(payload.max_tokens <= 480);
+    return Response.json({ content: [{ type: 'text', text: '현재 견적 작성 흐름을 알려주세요.' }] });
+  });
+  try {
+    const response = await worker.fetch(request({ message: '견적 업무를 자동화하고 싶습니다' }), environment());
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex');
+    assert.deepEqual(await response.json(), { answer: '현재 견적 작성 흐름을 알려주세요.' });
+    assert.equal(upstream.mock.callCount(), 1);
+  } finally {
+    upstream.mock.restore();
+  }
+});
+
+test('provider errors do not expose details to visitors', async () => {
+  const upstream = mock.method(globalThis, 'fetch', async () => Response.json({ error: { message: 'internal detail' } }, { status: 401 }));
+  try {
+    const response = await worker.fetch(request({ message: '상담 절차는?' }), environment());
+    assert.equal(response.status, 503);
+    const body = await response.text();
+    assert.doesNotMatch(body, /internal detail|test-key-never-deployed/);
+  } finally {
+    upstream.mock.restore();
+  }
+});

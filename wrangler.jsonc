@@ -4,6 +4,11 @@
   "main": "worker.js",
   "compatibility_date": "2026-10-20",
   "workers_dev": true,
+  "ratelimits": [{
+    "name": "CHAT_RATE_LIMITER",
+    "namespace_id": "2026102501",
+    "simple": { "limit": 12, "period": 60 }
+  }],
   "routes": [{ "pattern": "make.bizhelp.kr", "custom_domain": true }],
   "assets": {
     "directory": "./public",
