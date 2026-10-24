@@ -17,4 +17,4 @@ Deploy with `npx wrangler deploy` from this directory. The Worker custom domain 
 - 상품별 상담 버튼은 `/?service=<key>#apply`로 이동한다. 홈 신청서에서 분야와 관심 업무를 미리 선택하고 문자·이메일 앱을 열거나 카카오톡용 메시지를 복사한다. 서버에 상담 내용을 저장하거나 자동 발송하지 않는다.
 - `public/img/business-automation-hero.webp`, `public/img/business-automation-care.webp`: 업무자동화 페이지용 새 이미지. 기존 히어로 영상과 마케팅 이미지는 유지한다.
 
-이 로컬 저장소에는 현재 Git remote가 등록되어 있지 않다. GitHub 반영 전 정확한 원격 저장소 URL을 확인해야 한다. Cloudflare 배포는 이 폴더의 `wrangler.jsonc`와 로그인된 해당 계정을 사용한다.
+GitHub 원본은 비공개 저장소 `playskang-svg/make-bizhelp`의 `main` 브랜치다. 변경사항을 커밋·푸시한 뒤 그 커밋을 체크아웃한 코드에서 `wrangler deploy`를 실행한다. Cloudflare 배포는 `wrangler.jsonc`와 로그인된 `playskang@gmail.com` 계정을 사용하며, GitHub 푸시만으로 자동 배포되지는 않는다.
