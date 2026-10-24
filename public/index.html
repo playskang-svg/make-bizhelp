@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
 <title>비즈헬프 메이크 | AI 업무·마케팅 자동화 구축·교육</title>
 <meta name="description" content="반복되는 견적, 발주, 고객응대, 문서, 정산 업무와 마케팅을 회사에 맞게 자동화합니다. 무료 자동화 진단부터 구축, 교육, 월 유지관리까지.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -205,7 +206,7 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 .field-help{font-size:13px;color:var(--sub);margin:-4px 0 16px}
 .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 /* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:1;transform:none}.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.js .rv.in{opacity:1;transform:none}
 @media (max-width:1100px){.side{display:none}.nav-toggle{display:inline-flex}.nav{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 24px 24px;background:#080d24;border-bottom:1px solid var(--line2);box-shadow:0 16px 30px rgba(0,0,0,.3);flex-direction:column;align-items:stretch;gap:4px}.nav.open{display:flex}.nav a{display:block;padding:10px 12px}.nav .pill{justify-content:center;margin-top:8px}}
 @media (max-width:900px){.mods{grid-template-columns:1fr 1fr}.apply{grid-template-columns:1fr}.qrwrap{display:none}.tracks{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr}}
 @media (max-width:900px){.landing-preview-card{grid-template-columns:1fr}.landing-preview-image{min-height:0;aspect-ratio:960/518}.landing-preview-copy{padding:28px}}
@@ -458,7 +459,7 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
   }
   function show(t){ var b = $('msg'); b.textContent = t; b.classList.add('on'); }
   function valid(){ return $('f').reportValidity(); }
-  $('sms').onclick = function(){ if (!valid()) return; var t = msg(); show(t); location.href = 'sms:01055160301?&body=' + encodeURIComponent(t); };
+  $('sms').onclick = function(){ if (!valid()) return; var t = msg(); show(t); location.href = 'sms:01055160301?body=' + encodeURIComponent(t); };
   $('mail').onclick = function(){ if (!valid()) return; var t = msg(); show(t); location.href = 'mailto:cosmos0302@kakao.com?subject=' + encodeURIComponent('[비즈헬프 메이크] 무료 진단·상담') + '&body=' + encodeURIComponent(t); };
   $('kakao').onclick = function(){ if (!valid()) return; var t = msg(); show(t + '\n\n→ 카카오톡 ID newtr 친구 추가 후 붙여넣기');
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alert('메시지를 복사했습니다. 카카오톡에서 ID newtr 를 친구 추가하고 붙여넣어 주세요.'); }, function(){ alert('복사하지 못했습니다. 위 문구를 직접 복사해 주세요.'); });
