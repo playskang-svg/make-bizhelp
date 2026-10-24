@@ -26,3 +26,9 @@ GitHub 원본은 비공개 저장소 `playskang-svg/make-bizhelp`의 `main` 브�
 - `public/privacy.html`은 AI 상담 시 Anthropic 전송과 대체 상담 수단을 알린다. 상담 신청서의 문자·메일·카카오톡 흐름은 그대로 유지한다.
 - `public/sitemap.xml`, `public/robots.txt`, 두 서비스 페이지의 canonical·OG·JSON-LD와 Worker 응답 헤더를 검색 가능하게 정리했다. 검색엔진 등록·색인 여부는 외부 서비스에서 별도로 확인한다.
 - 로컬 검사: `node --test tests/worker.test.mjs`와 `npx wrangler deploy --dry-run`을 실행한다. 배포 시 GitHub에 푸시한 커밋을 새로 체크아웃해 `npx wrangler deploy`를 실행한다.
+
+## 대표 서비스 및 우선 분야 (2026-10-25)
+
+- `public/automation.html`의 `#ai-chatbot`은 고객 웹사이트·랜딩페이지에 설치하는 24시간 AI 상담봇을 대표 서비스로 소개한다. 현재 메이크 사이트의 상담봇은 실제 체험용이며, 고객별 FAQ·응대 기준·상담 연결·개인정보 처리·API 비용·월 운영 범위는 진단 후 제안한다.
+- `#industries`는 모든 업종의 업무 흐름을 상담하되 물류, 설치·수리, 영업활동·고객관리부터 진행 가능한 예시를 보여준다. 기존 6종 업무자동화 상품과 마케팅 자동화·교육은 유지한다.
+- `/?service=chatbot#apply`, `/?service=logistics#apply`, `/?service=field-service#apply`, `/?service=sales-crm#apply`는 무료 진단 폼의 관심 업무를 미리 선택한다. 체험 버튼은 상담 연결이 가능하면 현재 사이트의 AI 상담창을 열고, 연결 전에는 진단 폼으로 이동한다.

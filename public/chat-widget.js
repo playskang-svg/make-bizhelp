@@ -6,7 +6,7 @@
     <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="비즈헬프 메이크 AI 상담" hidden>
       <div class="make-chat-head"><div><strong>비즈헬프 메이크 AI 상담</strong><small class="make-chat-status">연결 확인 중</small></div><button class="make-chat-close" type="button" aria-label="상담창 닫기">×</button></div>
       <div class="make-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
-      <div class="make-chat-suggestions" aria-label="빠른 질문"><button type="button" data-question="견적과 발주 업무를 자동화하려면 어떻게 시작하나요?">견적·발주</button><button type="button" data-question="고객 문의 응대 자동화는 어떻게 구축하나요?">고객응대</button><button type="button" data-question="무료 진단과 구축 절차를 알려주세요.">진단·구축 절차</button></div>
+      <div class="make-chat-suggestions" aria-label="빠른 질문"><button type="button" data-question="제 웹사이트에 24시간 AI 상담봇을 설치하려면 무엇을 준비해야 하나요?">AI 상담봇 설치</button><button type="button" data-question="견적과 발주 업무를 자동화하려면 어떻게 시작하나요?">견적·발주</button><button type="button" data-question="물류, 설치·수리, 영업·고객관리 자동화는 어떻게 시작하나요?">업종별 자동화</button><button type="button" data-question="무료 진단과 구축 절차를 알려주세요.">진단·구축 절차</button></div>
       <form class="make-chat-form"><div class="make-chat-input-row"><label class="make-chat-sr-only" for="make-chat-input">상담 질문</label><textarea id="make-chat-input" rows="2" maxlength="600" placeholder="반복되는 업무를 알려주세요" required></textarea><button class="make-chat-send" type="submit" disabled>전송</button></div><label class="make-chat-consent"><input type="checkbox" required><span>AI 답변을 위해 입력한 내용이 Anthropic에 전달되는 것에 동의합니다. 개인정보·기밀정보는 입력하지 마세요.</span></label><div class="make-chat-links"><a href="/privacy">개인정보처리방침</a><a href="/?service=general#apply">무료 진단 신청 →</a></div></form>
     </div>`;
   document.body.append(root);
@@ -50,6 +50,13 @@
   }
 
   launcher.addEventListener('click', () => setOpen(panel.hidden));
+  document.querySelectorAll('[data-open-chat]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!available) return;
+      event.preventDefault();
+      setOpen(true);
+    });
+  });
   close.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) setOpen(false); });
   input.addEventListener('keydown', event => {
