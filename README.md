@@ -9,3 +9,12 @@ Rebuild both video sizes with `python scripts/build-hero-video.py`. The source s
 Image prompts: (1) A dark navy digital studio with a luminous glass AI automation core, floating website, content, and inquiry panels connected by cyan light paths; focal point on the right and dark text space on the left. (2) A 3D website assembled from translucent glass modules on the right, with connected content and communication nodes, midnight navy and cyan lighting, and dark text space on the left. Both are 16:9, photorealistic CGI, without people, logos, or readable text.
 
 Deploy with `npx wrangler deploy` from this directory. The Worker custom domain is `make.bizhelp.kr`.
+
+## AI 업무자동화 서비스 (2026-10-24)
+
+- `public/index.html`: 기존 마케팅 자동화·교육 콘텐츠를 유지하면서 업무자동화 진입점과 무료 진단 상담 항목을 추가했다.
+- `public/automation.html`: 견적, 발주, 고객응대, 문서처리, 정산, AI 에이전트 6종과 월 유지관리, 진행 절차를 소개한다.
+- 상품별 상담 버튼은 `/?service=<key>#apply`로 이동한다. 홈 신청서에서 분야와 관심 업무를 미리 선택하고 문자·이메일 앱을 열거나 카카오톡용 메시지를 복사한다. 서버에 상담 내용을 저장하거나 자동 발송하지 않는다.
+- `public/img/business-automation-hero.webp`, `public/img/business-automation-care.webp`: 업무자동화 페이지용 새 이미지. 기존 히어로 영상과 마케팅 이미지는 유지한다.
+
+이 로컬 저장소에는 현재 Git remote가 등록되어 있지 않다. GitHub 반영 전 정확한 원격 저장소 URL을 확인해야 한다. Cloudflare 배포는 이 폴더의 `wrangler.jsonc`와 로그인된 해당 계정을 사용한다.

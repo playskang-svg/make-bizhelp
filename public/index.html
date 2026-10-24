@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>애드블스 메이크 — AI 에이전트 마케팅 자동화 구축·교육</title>
-<meta name="description" content="AI 에이전트로 기업 맞춤 마케팅 자동화를 구축합니다. 검색 노출 사이트 자동 생성, 콘텐츠 자동 발행, 상담 접수 자동화. 구축과 교육, 두 가지 방식.">
+<title>애드블스 메이크 — AI 업무·마케팅 자동화 구축 및 교육</title>
+<meta name="description" content="반복되는 견적, 발주, 고객응대, 문서, 정산 업무와 마케팅을 회사에 맞게 자동화합니다. 무료 자동화 진단부터 구축, 교육, 월 유지관리까지.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#060a1e">
 <meta property="og:type" content="website">
-<meta property="og:title" content="애드블스 메이크 — AI 에이전트 마케팅 자동화 구축·교육">
-<meta property="og:description" content="검색 노출 · 콘텐츠 발행 · 상담 접수까지, 사람이 반복하던 마케팅을 시스템이 대신 돌립니다. 구축 또는 교육.">
+<meta property="og:title" content="애드블스 메이크 — AI 업무·마케팅 자동화 구축">
+<meta property="og:description" content="견적·발주·고객응대·문서·정산과 마케팅까지. 반복 업무를 회사 맞춤 자동화로 연결합니다.">
 <meta property="og:image" content="https://make.bizhelp.kr/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://make.bizhelp.kr/">
@@ -188,36 +188,49 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 .fbot .t{font-size:24px;font-weight:900;letter-spacing:.14em;background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fbot .s{color:var(--cy);font-size:13px;font-weight:800;margin:4px 0 10px}
 .fbot small{display:block;color:var(--mut);font-size:12.5px;line-height:1.9}
+/* business automation addition */
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-actions .btn{font-size:15px;padding:12px 22px;text-shadow:none}
+.biz-teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:28px;align-items:center;padding:38px;border:1px solid rgba(0,217,255,.28);border-radius:24px;background:radial-gradient(circle at 90% 10%,rgba(0,102,255,.2),transparent 45%),var(--bg3)}
+.biz-teaser h2{text-align:left;margin:0 0 14px}
+.biz-teaser p{color:var(--sub);margin:0 0 22px}
+.biz-tags{display:flex;flex-wrap:wrap;gap:9px;align-content:center}
+.biz-tags span{padding:10px 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.04);font-weight:700;font-size:14px;color:#dbeafe}
+.field-help{font-size:13px;color:var(--sub);margin:-4px 0 16px}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media (max-width:1100px){.side{display:none}.nav-toggle{display:inline-flex}.nav{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 24px 24px;background:#080d24;border-bottom:1px solid var(--line2);box-shadow:0 16px 30px rgba(0,0,0,.3);flex-direction:column;align-items:stretch;gap:4px}.nav.open{display:flex}.nav a{display:block;padding:10px 12px}.nav .pill{justify-content:center;margin-top:8px}}
 @media (max-width:900px){.mods{grid-template-columns:1fr 1fr}.apply{grid-template-columns:1fr}.qrwrap{display:none}.tracks{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr}}
 @media (max-width:900px){.landing-preview-card{grid-template-columns:1fr}.landing-preview-image{min-height:0;aspect-ratio:960/518}.landing-preview-copy{padding:28px}}
+@media (max-width:900px){.biz-teaser{grid-template-columns:1fr}}
 @media (max-width:640px){
  .hd .wrap{height:62px}.nav{top:62px}.logo{font-size:21px}.pill{padding:9px 16px;font-size:14px}
  .hero{height:560px}.slide .ov{background:linear-gradient(90deg,rgba(4,7,22,.88),rgba(4,7,22,.64)),linear-gradient(0deg,rgba(4,7,22,.86),transparent 65%)}.eyebrow{font-size:18px;margin-bottom:18px}.hero .sub br{display:none}.arr{display:none}
  section{padding:68px 0}.mods{grid-template-columns:1fr}.f2,.seg{grid-template-columns:1fr}form,.cal{padding:20px 16px}
  .g{gap:5px}.g .d{font-size:15px;padding-top:8px;border-radius:9px}.g .w{font-size:14px}.cal .ch b{font-size:19px}
  .btn.big{padding:16px 30px;font-size:17px}
+ .biz-teaser{padding:26px 20px}.biz-teaser h2{font-size:29px}.hero-actions .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.slide .in>*{opacity:1;transform:none}.hero-film{display:none}}
 </style>
-<link rel="canonical" href="https://make.bizhelp.kr/"><meta name="robots" content="noindex, nofollow"><meta property="og:locale" content="ko_KR"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"애드블스","alternateName":"애드블스 메이크","url":"https://make.bizhelp.kr/","telephone":"+82-10-5516-0301","email":"cosmos0302@kakao.com","founder":{"@type":"Person","name":"박서희"},"taxID":"479-93-02093"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI 에이전트 마케팅 자동화 구축·교육","serviceType":"마케팅 자동화 구축 및 교육","provider":{"@type":"Organization","name":"애드블스","url":"https://make.bizhelp.kr/"},"areaServed":{"@type":"Country","name":"대한민국"},"description":"검색 노출 사이트 자동 생성, 콘텐츠 자동 발행, 상담 접수 자동화를 기업 맞춤으로 구축하거나 직접 만드는 법을 교육합니다."}</script></head>
+<link rel="canonical" href="https://make.bizhelp.kr/"><meta name="robots" content="noindex, nofollow"><meta property="og:locale" content="ko_KR"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"애드블스","alternateName":"애드블스 메이크","url":"https://make.bizhelp.kr/","telephone":"+82-10-5516-0301","email":"cosmos0302@kakao.com","founder":{"@type":"Person","name":"박서희"},"taxID":"479-93-02093"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI 업무·마케팅 자동화 구축 및 교육","serviceType":"업무 자동화 구축, 마케팅 자동화 구축, 교육 및 유지관리","provider":{"@type":"Organization","name":"애드블스","url":"https://make.bizhelp.kr/"},"areaServed":{"@type":"Country","name":"대한민국"},"description":"견적, 발주, 고객응대, 문서처리, 정산, AI 에이전트와 기존 마케팅 자동화를 회사 맞춤으로 구축하고 교육합니다."}</script></head>
 <body>
 
 <header class="hd"><div class="wrap">
 <a class="logo" href="/">애드블스<small>MAKE</small></a>
 <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false">☰</button>
-<nav class="nav" id="main-nav" aria-label="메인 메뉴"><a href="#services">서비스</a><a href="#schedule">교육일정</a><a href="#tracks">두 가지 방식</a><a href="#landing-pages">사업소개 웹페이지</a><a class="pill" href="#apply">💬 문의</a></nav>
+<nav class="nav" id="main-nav" aria-label="메인 메뉴"><a href="/automation.html">업무자동화</a><a href="#services">마케팅 자동화</a><a href="#schedule">교육일정</a><a href="#tracks">구축·교육</a><a href="#landing-pages">사업소개 웹페이지</a><a class="pill" href="#apply">💬 무료 진단</a></nav>
 </div></header>
 
 <div class="hero" id="hero">
  <video class="hero-film" autoplay muted loop playsinline preload="metadata" poster="/img/hero.webp" aria-hidden="true"><source media="(max-width: 640px)" src="/img/hero-cinematic-mobile.mp4" type="video/mp4"><source src="/img/hero-cinematic-desktop.mp4" type="video/mp4"></video>
  <div class="slide s1 on"><div class="bg"></div><div class="ov"></div><div class="in">
   <span class="eyebrow">ADBLES · 애드블스 메이크</span>
-  <h1>AI 마케팅<br><em>자동화 구축</em></h1>
-  <p class="sub">사람이 매일 반복하던 마케팅 일을, <br>회사 맞춤 시스템이 대신 돌립니다.</p>
-  <div class="hl">검색 노출 사이트 · 콘텐츠 발행 · <i>상담 접수까지 자동으로</i></div>
+  <h1>반복 업무를<br><em>AI 자동화로</em></h1>
+  <p class="sub">견적·발주·고객응대부터 마케팅까지,<br>회사에 맞는 흐름으로 연결합니다.</p>
+  <div class="hl">업무 진단 → 맞춤 구축 → <i>운영과 개선까지</i></div>
+  <div class="hero-actions"><a class="btn" href="/automation.html">업무자동화 서비스 보기 →</a><a class="btn ghost" href="/?service=general#apply">무료 자동화 진단</a></div>
  </div></div>
  <div class="slide s2"><div class="bg"></div><div class="ov"></div><div class="in">
   <span class="eyebrow">TRAINING · 직접 만들기 교육</span>
@@ -234,6 +247,10 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
  <img src="/img/qr-builder.svg" alt="업체 등록(키워드 홈페이지 분양) QR 코드" width="76" height="76">
  <a class="go" href="https://builder.suriwiki.com/" target="_blank" rel="noopener">클릭 ›</a>
 </aside>
+
+<section id="business-automation"><div class="wrap">
+ <div class="biz-teaser rv"><div><span class="kick" style="text-align:left">NEW · AI BUSINESS AUTOMATION</span><h2>매일 반복하는 회사 업무,<br>한 흐름으로 자동화하세요</h2><p>견적 작성부터 발주, 고객 문의, 문서 정리, 정산까지. 현재 쓰는 도구와 승인 절차를 확인하고 필요한 단계부터 구축합니다.</p><a class="btn" href="/automation.html">업무자동화 6종 살펴보기 →</a></div><div class="biz-tags" aria-label="업무자동화 분야"><span>견적</span><span>발주</span><span>고객응대</span><span>문서처리</span><span>정산</span><span>AI 에이전트</span></div></div>
+</div></section>
 
 <section id="services" class="alt"><div class="wrap">
  <span class="kick rv">기업 전용 자동화 시스템</span>
@@ -261,27 +278,32 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 </div></section>
 
 <section id="apply"><div class="wrap">
- <span class="kick rv">지금 바로 신청</span>
- <h2 class="rv">목적과 규모만 알려주세요</h2>
- <p class="lead rv">무엇을 자동화하고 싶은지, 회사 규모가 어느 정도인지 적어 주시면 맞는 구성과 견적을 준비해 연락드립니다.</p>
+ <span class="kick rv">무료 자동화 진단 · 상담</span>
+ <h2 class="rv">가장 시간이 많이 드는 일을 알려주세요</h2>
+ <p class="lead rv">현재 업무와 쓰는 도구를 바탕으로 자동화 시작 범위와 구축 방식을 함께 살펴봅니다. 상담 및 견적은 무료입니다.</p>
  <div class="apply">
   <div class="qrwrap rv"><div class="qr"><img src="/img/qr-apply.svg" alt="휴대폰으로 신청 페이지 열기 QR 코드" width="256" height="256"><p>📱 스캔하면 휴대폰으로 신청</p></div><div class="qrx">작성한 내용은 서버에 저장되지 않습니다.<br>버튼을 누르면 문자·카카오톡·메일로 보낼 메시지가 만들어집니다.</div></div>
   <form id="f" class="rv" onsubmit="return false">
-   <div class="f2">
-    <div class="f"><label for="nm">성함</label><input id="nm" autocomplete="name" placeholder="홍길동"></div>
-    <div class="f"><label for="ph">연락처</label><input id="ph" type="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+    <div class="f2">
+     <div class="f"><label for="nm">성함 *</label><input id="nm" autocomplete="name" placeholder="홍길동" required></div>
+     <div class="f"><label for="ph">연락처 *</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
    </div>
    <div class="f2">
     <div class="f"><label for="co">회사·업종</label><input id="co" placeholder="예: 배관누수 전문업체"></div>
     <div class="f"><label for="sz">규모</label><select id="sz"><option>1인</option><option>2~5명</option><option>6~20명</option><option>20명 이상</option><option>대행사·프랜차이즈</option></select></div>
    </div>
-   <div class="f"><label>원하는 방식</label><div class="seg">
+    <div class="f2">
+     <div class="f"><label for="area">상담 분야</label><select id="area"><option value="마케팅 자동화">마케팅 자동화</option><option value="업무자동화">업무자동화</option></select></div>
+     <div class="f"><label for="interest">관심 업무</label><select id="interest"><option value="미정">아직 정하지 못했어요</option><option value="견적">견적</option><option value="발주">발주</option><option value="고객응대">고객응대</option><option value="문서처리">문서처리</option><option value="정산">정산</option><option value="AI 에이전트">AI 에이전트</option><option value="월 유지관리">월 유지관리</option></select></div>
+    </div>
+    <div class="f"><label>원하는 방식</label><div class="seg">
     <label><input type="radio" name="tr" value="자동화 구축" checked>01 자동화 구축</label>
     <label><input type="radio" name="tr" value="직접 만들기 교육">02 직접 만들기 교육</label>
    </div></div>
    <div class="f"><label for="dt">희망 일정 <small style="font-weight:400;color:var(--mut)">(아래 달력에서 고르면 채워집니다)</small></label><input id="dt" placeholder="미정"></div>
-   <div class="f"><label for="ms">문의 내용</label><textarea id="ms" placeholder="자동화하고 싶은 일, 현재 쓰는 채널, 궁금한 점"></textarea></div>
-   <div class="fbtns"><button class="btn" type="button" id="sms">📱 문자로 보내기</button><button class="btn ghost" type="button" id="kakao">💬 복사하고 카카오톡으로</button><button class="btn ghost" type="button" id="mail">✉️ 이메일로</button></div>
+    <div class="f"><label for="ms">현재 업무·사용 도구·문의 내용</label><textarea id="ms" placeholder="예: 엑셀로 견적을 만들고 카카오톡으로 발주합니다. 하루 2시간 정도 걸립니다."></textarea></div>
+    <p class="field-help">버튼을 누르면 기기의 문자·메일 앱이 열리거나 카카오톡에 붙여넣을 문구가 복사됩니다. 자동 제출되지는 않습니다.</p>
+    <div class="fbtns"><button class="btn" type="button" id="sms">📱 문자로 상담 요청</button><button class="btn ghost" type="button" id="kakao">💬 카카오톡용 문구 복사</button><button class="btn ghost" type="button" id="mail">✉️ 이메일로 상담 요청</button></div>
    <div class="msgbox" id="msg"></div>
    <div class="fine">전화 <a href="tel:010-5516-0301">010-5516-0301</a> · 카카오톡: 메시지가 복사됩니다. ID <b id="kid" style="cursor:pointer" title="ID 복사">newtr</b> 를 친구 추가하고 붙여넣어 주세요 · 이메일 <a href="mailto:cosmos0302@kakao.com">cosmos0302@kakao.com</a></div>
   </form>
@@ -338,8 +360,8 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 
 <section class="band"><div class="wrap cen">
  <span class="kick en rv">Consulting</span>
- <h2 class="rv">우리 회사에 맞는 자동화, 지금 상담하세요</h2>
- <p class="lead rv">목적과 규모에 맞춰 가장 합리적인 구성을 제안드립니다.</p>
+ <h2 class="rv">우리 회사에 맞는 자동화부터 시작하세요</h2>
+ <p class="lead rv">마케팅과 운영 업무 모두 현재 흐름을 살펴보고 필요한 범위를 제안드립니다.</p>
  <div class="rv"><a class="btn big" href="#apply">상담 신청하기 →</a></div>
 </div></section>
 
@@ -347,7 +369,7 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
  <div class="fcols">
   <div>
    <div class="flogo">애드블스</div>
-   <p class="fdesc">AI 자동화 시스템 구축 및 교육 전문<br>반복은 시스템에 맡기고, 사람은 더 중요한 일에 집중합니다.</p>
+    <p class="fdesc">AI 업무·마케팅 자동화 구축 및 교육<br>반복은 시스템에 맡기고, 사람은 더 중요한 일에 집중합니다.</p>
    <div class="frow"><i>👤</i><b>대표</b> 박서희</div>
    <div class="frow"><i>🏢</i><b>사업자등록번호</b> 479-93-02093</div>
    <div class="frow"><i>📩</i><b>문자 문의</b> <a href="#apply">신청서로 메시지 남기기 →</a></div>
@@ -355,11 +377,11 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
    <div class="frow"><i>💬</i><b>카카오톡</b> ID newtr</div>
    <div class="frow"><i>✉️</i><b>이메일</b> <a href="mailto:cosmos0302@kakao.com">cosmos0302@kakao.com</a></div>
   </div>
-  <div class="fcol"><h4>서비스</h4><a href="#services">자동화 시스템 구축</a><a href="#tracks">직접 만들기 교육</a><a href="#schedule">교육 일정</a><a href="#apply">상담 신청하기</a></div>
+   <div class="fcol"><h4>서비스</h4><a href="/automation.html">AI 업무자동화 구축</a><a href="#services">마케팅 자동화</a><a href="#tracks">직접 만들기 교육</a><a href="/automation.html#maintenance">월 유지관리</a><a href="#apply">무료 진단·상담</a></div>
   <div class="fcol"><h4>바로가기</h4><a href="https://builder.suriwiki.com/" target="_blank" rel="noopener">업체 등록 · 키워드 홈페이지 분양</a><a href="https://admin.suriwiki.com/demo/" target="_blank" rel="noopener">관리 대시보드 둘러보기</a></div>
  </div>
 </div>
-<div class="fbot"><div class="t">ADBLES</div><div class="s">AI 마케팅 자동화 · 구축과 교육</div><small>대표 박서희 · 사업자등록번호 479-93-02093 · 010-5516-0301 · cosmos0302@kakao.com<br>신청 폼은 서버에 아무것도 저장하지 않습니다 · © 2026 애드블스 adbles</small></div>
+ <div class="fbot"><div class="t">ADBLES</div><div class="s">AI 업무·마케팅 자동화 · 구축과 교육</div><small>대표 박서희 · 사업자등록번호 479-93-02093 · 010-5516-0301 · cosmos0302@kakao.com<br>신청 폼은 서버에 아무것도 저장하지 않습니다 · © 2026 애드블스 adbles</small></div>
 </footer>
 
 <script>
@@ -407,19 +429,24 @@ footer{background:linear-gradient(180deg,var(--bg3),var(--bg));border-top:1px so
 
   // 트랙 버튼 → 폼의 방식 선택
   document.querySelectorAll('[data-track]').forEach(function(a){ a.addEventListener('click', function(){ document.querySelectorAll('input[name=tr]').forEach(function(r){ r.checked = r.value === a.dataset.track; }); }); });
+  var service = new URLSearchParams(location.search).get('service');
+  var interests = {general:'미정', quote:'견적', order:'발주', support:'고객응대', documents:'문서처리', settlement:'정산', agent:'AI 에이전트', maintenance:'월 유지관리'};
+  if (service && Object.prototype.hasOwnProperty.call(interests, service)) { $('area').value = '업무자동화'; $('interest').value = interests[service]; }
+  $('area').addEventListener('change', function(){ if (this.value === '마케팅 자동화') $('interest').value = '미정'; });
 
   // 신청 메시지: 기기에서만 만들어진다(서버 전송 없음)
   function msg(){
     var tr = (document.querySelector('input[name=tr]:checked') || {}).value || '';
-    var lines = ['[애드블스 메이크 상담 신청]', '성함: ' + ($('nm').value || '-'), '연락처: ' + ($('ph').value || '-'), '회사·업종: ' + ($('co').value || '-'), '규모: ' + $('sz').value, '방식: ' + tr, '희망 일정: ' + ($('dt').value || '미정'), '문의: ' + ($('ms').value || '-')];
+    var lines = ['[애드블스 메이크 무료 진단·상담]', '성함: ' + ($('nm').value.trim() || '-'), '연락처: ' + ($('ph').value.trim() || '-'), '회사·업종: ' + ($('co').value.trim() || '-'), '규모: ' + $('sz').value, '분야: ' + $('area').value, '관심 업무: ' + $('interest').value, '방식: ' + tr, '희망 일정: ' + ($('dt').value || '미정'), '현재 업무·문의: ' + ($('ms').value.trim() || '-')];
     return lines.join('\n');
   }
   function show(t){ var b = $('msg'); b.textContent = t; b.classList.add('on'); }
-  $('sms').onclick = function(){ var t = msg(); show(t); location.href = 'sms:01055160301?&body=' + encodeURIComponent(t); };
-  $('mail').onclick = function(){ var t = msg(); show(t); location.href = 'mailto:cosmos0302@kakao.com?subject=' + encodeURIComponent('[애드블스 메이크] 상담 신청') + '&body=' + encodeURIComponent(t); };
-  $('kakao').onclick = function(){ var t = msg(); show(t + '\n\n→ 카카오톡 ID newtr 친구 추가 후 붙여넣기');
-    var done = function(){ alert('메시지를 복사했습니다. 카카오톡에서 ID newtr 를 친구 추가하고 붙여넣어 주세요.'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done); else done(); };
+  function valid(){ return $('f').reportValidity(); }
+  $('sms').onclick = function(){ if (!valid()) return; var t = msg(); show(t); location.href = 'sms:01055160301?&body=' + encodeURIComponent(t); };
+  $('mail').onclick = function(){ if (!valid()) return; var t = msg(); show(t); location.href = 'mailto:cosmos0302@kakao.com?subject=' + encodeURIComponent('[애드블스 메이크] 무료 진단·상담') + '&body=' + encodeURIComponent(t); };
+  $('kakao').onclick = function(){ if (!valid()) return; var t = msg(); show(t + '\n\n→ 카카오톡 ID newtr 친구 추가 후 붙여넣기');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alert('메시지를 복사했습니다. 카카오톡에서 ID newtr 를 친구 추가하고 붙여넣어 주세요.'); }, function(){ alert('복사하지 못했습니다. 위 문구를 직접 복사해 주세요.'); });
+    else alert('위 문구를 직접 복사해 카카오톡 ID newtr 에 보내 주세요.'); };
   $('kid').onclick = function(){ if (navigator.clipboard) navigator.clipboard.writeText('newtr').then(function(){ alert('카카오톡 ID newtr 를 복사했습니다'); }); };
 })();
 </script>
