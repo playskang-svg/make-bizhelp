@@ -97,7 +97,14 @@ async function chat(request, env, url) {
     }
     const result = await response.json();
     const answer = Array.isArray(result.content)
-      ? result.content.filter(part => part?.type === 'text').map(part => part.text).join('\n').trim().slice(0, 2200)
+      ? result.content.filter(part => part?.type === 'text').map(part => part.text).join('\n')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/^\s*#{1,6}\s+/gm, '')
+        .replace(/^\s*[-*]\s+/gm, '• ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim().slice(0, 2200)
       : '';
     if (!answer) return json({ error: '답변을 받지 못했습니다. 다시 질문해 주세요.' }, 503);
     return json({ answer });

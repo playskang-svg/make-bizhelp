@@ -54,7 +54,7 @@ test('chat sends bounded business context to Anthropic and returns text without 
     assert.match(payload.system, /자동 발송 가능 여부는 진단 후 판단/);
     assert.deepEqual(payload.messages, [{ role: 'user', content: '견적 업무를 자동화하고 싶습니다' }]);
     assert.ok(payload.max_tokens <= 480);
-    return Response.json({ content: [{ type: 'text', text: '현재 견적 작성 흐름을 알려주세요.' }] });
+    return Response.json({ content: [{ type: 'text', text: '**현재 견적** 작성 흐름을 알려주세요.' }] });
   });
   try {
     const response = await worker.fetch(request({ message: '견적 업무를 자동화하고 싶습니다' }), environment());
