@@ -17,6 +17,19 @@ function json(data, status = 200) {
   });
 }
 
+function cleanMarkdown(text) {
+  if (typeof text !== 'string') return '';
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*]\s+/gm, '• ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, 2200);
+}
+
 async function readSmallBody(request) {
   if (!request.body) return '';
   const reader = request.body.getReader();
@@ -50,8 +63,48 @@ function validHistory(history) {
   );
 }
 
+function parseCustomer(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 50) : '';
+  const phone = typeof raw.phone === 'string' ? raw.phone.trim().slice(0, 30) : '';
+  const email = typeof raw.email === 'string' ? raw.email.trim().slice(0, 100) : '';
+  if (!name && !phone && !email) return null;
+  return { name, phone, email };
+}
+
+function buildSystemPrompt(customer) {
+  if (!customer?.name) return CHAT_SYSTEM_PROMPT;
+  return `${CHAT_SYSTEM_PROMPT}
+
+[현재 상담 고객 정보]
+- 고객/담당자명: ${customer.name}
+- 연락처: ${customer.phone || '미기재'}
+- 이메일: ${customer.email || '미기재'}
+지침: 고객님의 성함('${customer.name}님' 또는 '대표님')을 자연스럽게 부르며 친절하고 신뢰감 있게 응대하세요. 고객이 남기신 연락처와 이메일로 추후 맞춤 자동화 진단 및 담당자 배치가 연계될 수 있음을 안내하세요.`;
+}
+
+async function fallbackWorkersAI(env, history, message, systemPrompt) {
+  if (!env?.AI) return null;
+  try {
+    const aiMessages = [
+      { role: 'system', content: systemPrompt },
+      ...history.map(item => ({ role: item.role, content: item.content.trim() })),
+      { role: 'user', content: message },
+    ];
+    const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      messages: aiMessages,
+      max_tokens: 480,
+    });
+    const reply = cleanMarkdown(res?.response || '');
+    return reply || null;
+  } catch (err) {
+    console.error('Workers AI fallback failed', err);
+    return null;
+  }
+}
+
 async function chat(request, env, url) {
-  if (!env.ANTHROPIC_API_KEY || !env.CHAT_RATE_LIMITER) {
+  if (!env.ANTHROPIC_API_KEY && !env.AI) {
     return json({ error: 'AI 상담 연결을 준비 중입니다. 무료 진단 신청을 이용해 주세요.' }, 503);
   }
   if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청입니다.' }, 403);
@@ -68,56 +121,77 @@ async function chat(request, env, url) {
     return json({ error: '문의 내용을 600자 이내로 입력해 주세요.' }, 400);
   }
 
-  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const { success } = await env.CHAT_RATE_LIMITER.limit({ key: `make-chat:${ip}` });
-  if (!success) return json({ error: '잠시 후 다시 질문해 주세요. 바로 상담이 필요하면 무료 진단 신청을 이용해 주세요.' }, 429);
+  const customer = parseCustomer(body?.customer);
 
-  const headers = {
-    'x-api-key': env.ANTHROPIC_API_KEY,
-    'anthropic-version': '2023-06-01',
-    'content-type': 'application/json',
-  };
-  if (env.ANTHROPIC_WORKSPACE_ID) headers['anthropic-workspace-id'] = env.ANTHROPIC_WORKSPACE_ID;
-  try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        model: env.ANTHROPIC_MODEL || MODEL,
-        max_tokens: 480,
-        system: CHAT_SYSTEM_PROMPT,
-        messages: [...history, { role: 'user', content: message }],
-      }),
-      signal: AbortSignal.timeout(22_000),
-    });
-    if (!response.ok) {
-      console.error('Anthropic Messages API request failed', {
-        status: response.status,
-        requestId: response.headers.get('request-id'),
-      });
-      return json({ error: response.status === 429 || response.status >= 500
-        ? '상담 요청이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.'
-        : 'AI 상담 연결을 확인 중입니다. 무료 진단 신청을 이용해 주세요.' }, 503);
-    }
-    const result = await response.json();
-    const answer = Array.isArray(result.content)
-      ? result.content.filter(part => part?.type === 'text').map(part => part.text).join('\n')
-        .replace(/\*\*([^*]+)\*\*/g, '$1')
-        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-        .replace(/`([^`]+)`/g, '$1')
-        .replace(/^\s*#{1,6}\s+/gm, '')
-        .replace(/^\s*[-*]\s+/gm, '• ')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim().slice(0, 2200)
-      : '';
-    if (!answer) return json({ error: '답변을 받지 못했습니다. 다시 질문해 주세요.' }, 503);
-    return json({ answer });
-  } catch (error) {
-    console.error('Anthropic Messages API request failed before a response', {
-      name: error?.name || 'UnknownError',
-    });
-    return json({ error: '연결이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.' }, 503);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.CHAT_RATE_LIMITER) {
+    const { success } = await env.CHAT_RATE_LIMITER.limit({ key: `make-chat:${ip}` });
+    if (!success) return json({ error: '잠시 후 다시 질문해 주세요. 바로 상담이 필요하면 무료 진단 신청을 이용해 주세요.' }, 429);
   }
+
+  if (customer) {
+    console.log('[CHAT_LEAD]', JSON.stringify({
+      name: customer.name,
+      phone: customer.phone,
+      email: customer.email,
+      ip,
+      timestamp: new Date().toISOString(),
+    }));
+  }
+
+  const systemPrompt = buildSystemPrompt(customer);
+
+  if (env.ANTHROPIC_API_KEY) {
+    const headers = {
+      'x-api-key': env.ANTHROPIC_API_KEY,
+      'authorization': `Bearer ${env.ANTHROPIC_API_KEY}`,
+      'anthropic-version': '2023-06-01',
+      'content-type': 'application/json',
+    };
+    if (env.ANTHROPIC_WORKSPACE_ID) headers['anthropic-workspace-id'] = env.ANTHROPIC_WORKSPACE_ID;
+
+    try {
+      async function callClaude(attempt = 1) {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            model: env.ANTHROPIC_MODEL || MODEL,
+            max_tokens: 480,
+            system: systemPrompt,
+            messages: [...history, { role: 'user', content: message }],
+          }),
+          signal: AbortSignal.timeout(22_000),
+        });
+        if (!res.ok && attempt < 2 && (res.status === 403 || res.status >= 500)) {
+          return callClaude(attempt + 1);
+        }
+        return res;
+      }
+
+      const response = await callClaude();
+      if (response.ok) {
+        const result = await response.json();
+        const rawAnswer = Array.isArray(result.content)
+          ? result.content.filter(part => part?.type === 'text').map(part => part.text).join('\n')
+          : '';
+        const answer = cleanMarkdown(rawAnswer);
+        if (answer) return json({ answer });
+      } else {
+        console.error('Claude API failed status:', response.status);
+      }
+    } catch (err) {
+      console.error('Claude API call error:', err);
+    }
+  }
+
+  // Anthropic API 장애 또는 차단 시 Workers AI로 무중단 페일오버
+  const fallbackReply = await fallbackWorkersAI(env, history, message, systemPrompt);
+  if (fallbackReply) {
+    return json({ answer: fallbackReply });
+  }
+
+  return json({ error: 'AI 상담 연결을 확인 중입니다. 무료 진단 신청을 이용해 주세요.' }, 503);
 }
 
 export default {
@@ -125,7 +199,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/chat/status') {
       return request.method === 'GET'
-        ? json({ available: Boolean(env.ANTHROPIC_API_KEY && env.CHAT_RATE_LIMITER) })
+        ? json({ available: Boolean((env.ANTHROPIC_API_KEY || env.AI) && env.CHAT_RATE_LIMITER) })
         : json({ error: '허용되지 않은 요청입니다.' }, 405);
     }
     if (url.pathname === '/api/chat') {

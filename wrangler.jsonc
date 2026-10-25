@@ -5,6 +5,9 @@
   "compatibility_date": "2026-10-20",
   "workers_dev": true,
   "placement": { "region": "aws:ap-northeast-1" },
+  "ai": {
+    "binding": "AI"
+  },
   "ratelimits": [{
     "name": "CHAT_RATE_LIMITER",
     "namespace_id": "2026102501",

@@ -69,6 +69,34 @@ test('chat sends bounded business context to Anthropic and returns text without 
   }
 });
 
+test('chat includes customer details in system prompt when provided', async () => {
+  const customer = {
+    name: '홍길동 대표',
+    phone: '010-1234-5678',
+    email: 'hong@example.com',
+  };
+  const upstream = mock.method(globalThis, 'fetch', async (url, options) => {
+    const payload = JSON.parse(options.body);
+    assert.match(payload.system, /현재 상담 고객 정보/);
+    assert.match(payload.system, /홍길동 대표/);
+    assert.match(payload.system, /010-1234-5678/);
+    assert.match(payload.system, /hong@example.com/);
+    return Response.json({ content: [{ type: 'text', text: '홍길동 대표님, 반갑습니다. 견적 자동화를 안내해 드리겠습니다.' }] });
+  });
+  try {
+    const response = await worker.fetch(request({
+      message: '견적 자동화 상담 부탁드립니다',
+      customer,
+    }), environment());
+    assert.equal(response.status, 200);
+    const data = await response.json();
+    assert.equal(data.answer, '홍길동 대표님, 반갑습니다. 견적 자동화를 안내해 드리겠습니다.');
+    assert.equal(upstream.mock.callCount(), 1);
+  } finally {
+    upstream.mock.restore();
+  }
+});
+
 test('provider errors do not expose details to visitors', async () => {
   const upstream = mock.method(globalThis, 'fetch', async () => Response.json({ error: { message: 'internal detail' } }, { status: 401 }));
   try {
