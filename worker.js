@@ -211,6 +211,10 @@ async function chat(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'make.bizhelp.kr') {
+      url.hostname = 'on.bizhelp.kr';
+      return Response.redirect(url, 308);
+    }
     if (url.pathname === '/api/chat/status') {
       return request.method === 'GET'
         ? json({ available: Boolean((env.ANTHROPIC_API_KEY || env.AI) && env.CHAT_RATE_LIMITER) })

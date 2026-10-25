@@ -13,7 +13,10 @@
     "namespace_id": "2026102501",
     "simple": { "limit": 12, "period": 60 }
   }],
-  "routes": [{ "pattern": "make.bizhelp.kr", "custom_domain": true }],
+  "routes": [
+    { "pattern": "on.bizhelp.kr", "custom_domain": true },
+    { "pattern": "make.bizhelp.kr", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
