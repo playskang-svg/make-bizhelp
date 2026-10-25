@@ -73,7 +73,7 @@ async function chat(request, env, url) {
   if (!success) return json({ error: '잠시 후 다시 질문해 주세요. 바로 상담이 필요하면 무료 진단 신청을 이용해 주세요.' }, 429);
 
   const headers = {
-    'authorization': `Bearer ${env.ANTHROPIC_API_KEY}`,
+    'x-api-key': env.ANTHROPIC_API_KEY,
     'anthropic-version': '2023-06-01',
     'content-type': 'application/json',
   };
@@ -91,6 +91,10 @@ async function chat(request, env, url) {
       signal: AbortSignal.timeout(22_000),
     });
     if (!response.ok) {
+      console.error('Anthropic Messages API request failed', {
+        status: response.status,
+        requestId: response.headers.get('request-id'),
+      });
       return json({ error: response.status === 429 || response.status >= 500
         ? '상담 요청이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.'
         : 'AI 상담 연결을 확인 중입니다. 무료 진단 신청을 이용해 주세요.' }, 503);
@@ -108,7 +112,10 @@ async function chat(request, env, url) {
       : '';
     if (!answer) return json({ error: '답변을 받지 못했습니다. 다시 질문해 주세요.' }, 503);
     return json({ answer });
-  } catch {
+  } catch (error) {
+    console.error('Anthropic Messages API request failed before a response', {
+      name: error?.name || 'UnknownError',
+    });
     return json({ error: '연결이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.' }, 503);
   }
 }

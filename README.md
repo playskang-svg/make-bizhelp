@@ -32,3 +32,11 @@ GitHub 원본은 비공개 저장소 `playskang-svg/make-bizhelp`의 `main` 브�
 - `public/automation.html`의 `#ai-chatbot`은 고객 웹사이트·랜딩페이지에 설치하는 24시간 AI 상담봇을 대표 서비스로 소개한다. 현재 메이크 사이트의 상담봇은 실제 체험용이며, 고객별 FAQ·응대 기준·상담 연결·개인정보 처리·API 비용·월 운영 범위는 진단 후 제안한다.
 - `#industries`는 모든 업종의 업무 흐름을 상담하되 물류, 설치·수리, 영업활동·고객관리부터 진행 가능한 예시를 보여준다. 기존 6종 업무자동화 상품과 마케팅 자동화·교육은 유지한다.
 - `/?service=chatbot#apply`, `/?service=logistics#apply`, `/?service=field-service#apply`, `/?service=sales-crm#apply`는 무료 진단 폼의 관심 업무를 미리 선택한다. 체험 버튼은 상담 연결이 가능하면 현재 사이트의 AI 상담창을 열고, 연결 전에는 진단 폼으로 이동한다.
+
+## AI 상담 연결 복구 (2026-10-25)
+
+- Anthropic Messages API에는 Worker secret `ANTHROPIC_API_KEY`를 `x-api-key` 헤더로 전달한다. 브라우저에는 키를 노출하지 않는다.
+- 홍콩(HKG) Cloudflare 경유 요청에서 Anthropic이 간헐적으로 `403 {"type":"forbidden","message":"Request not allowed"}`를 반환했고, 도쿄(NRT) 경유 요청은 성공했다. `wrangler.jsonc`의 placement hint로 Worker 실행 위치를 도쿄 인근(`aws:ap-northeast-1`)에 지정했다.
+- `/api/chat/status`는 키와 rate limiter의 설정 여부만 알려준다. 실제 Anthropic 연결 성공을 보증하는 상태 점검은 아니다.
+- Claude 응답과 HTTP 실패는 미리보기와 실제 도메인에서 별도로 확인한다. 오류 로그에는 HTTP 상태와 요청 ID만 기록하며 비밀키·문의 내용은 기록하지 않는다.
+- 무료 진단 폼은 자동 접수가 아니다. 방문자가 문자·이메일·카카오톡으로 내용을 직접 보내야 접수된다.

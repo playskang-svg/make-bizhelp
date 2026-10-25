@@ -47,7 +47,8 @@ test('chat refuses unconfigured, cross-origin, malformed and oversized requests'
 test('chat sends bounded business context to Anthropic and returns text without secrets', async () => {
   const upstream = mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, 'https://api.anthropic.com/v1/messages');
-    assert.equal(options.headers.authorization, 'Bearer test-key-never-deployed');
+    assert.equal(options.headers['x-api-key'], 'test-key-never-deployed');
+    assert.equal(options.headers.authorization, undefined);
     const payload = JSON.parse(options.body);
     assert.match(payload.system, /비즈헬프 메이크/);
     assert.match(payload.system, /견적/);
