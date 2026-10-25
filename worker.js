@@ -175,7 +175,15 @@ async function chat(request, env, url) {
           ? result.content.filter(part => part?.type === 'text').map(part => part.text).join('\n')
           : '';
         const answer = cleanMarkdown(rawAnswer);
-        if (answer) return json({ answer });
+        if (answer) {
+          console.log('[CONVERSATION_RECORD]', JSON.stringify({
+            customer,
+            question: message,
+            answer,
+            timestamp: new Date().toISOString(),
+          }));
+          return json({ answer });
+        }
       } else {
         console.error('Claude API failed status:', response.status);
       }
@@ -187,6 +195,13 @@ async function chat(request, env, url) {
   // Anthropic API 장애 또는 차단 시 Workers AI로 무중단 페일오버
   const fallbackReply = await fallbackWorkersAI(env, history, message, systemPrompt);
   if (fallbackReply) {
+    console.log('[CONVERSATION_RECORD]', JSON.stringify({
+      customer,
+      question: message,
+      answer: fallbackReply,
+      source: 'workers-ai-fallback',
+      timestamp: new Date().toISOString(),
+    }));
     return json({ answer: fallbackReply });
   }
 
