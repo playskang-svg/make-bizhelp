@@ -144,7 +144,6 @@ async function chat(request, env, url) {
   if (env.ANTHROPIC_API_KEY) {
     const headers = {
       'x-api-key': env.ANTHROPIC_API_KEY,
-      'authorization': `Bearer ${env.ANTHROPIC_API_KEY}`,
       'anthropic-version': '2023-06-01',
       'content-type': 'application/json',
     };
