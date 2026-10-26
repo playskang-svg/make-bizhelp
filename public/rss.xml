@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>비즈헬프 On | 24시간 AI 상담봇·업무자동화 솔루션</title>
+    <link>https://on.bizhelp.kr/</link>
+    <description>웹사이트·랜딩페이지용 24시간 AI 상담봇과 기업 맞춤형 업무자동화(RPA) 구축 솔루션</description>
+    <language>ko-KR</language>
+    <lastBuildDate>Sun, 26 Oct 2026 09:00:00 +0900</lastBuildDate>
+    <atom:link href="https://on.bizhelp.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>비즈헬프 On - 24시간 AI 상담봇·업무자동화 솔루션 구축</title>
+      <link>https://on.bizhelp.kr/</link>
+      <description><![CDATA[웹사이트의 24시간 AI 상담부터 물류·설치수리·영업·고객관리와 마케팅까지 기업 맞춤형으로 구축하고 운영 방법을 교육합니다.]]></description>
+      <pubDate>Sun, 26 Oct 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://on.bizhelp.kr/</guid>
+    </item>
+    
+    <item>
+      <title>24시간 AI 상담봇·기업 업무자동화(RPA) 구축</title>
+      <link>https://on.bizhelp.kr/automation</link>
+      <description><![CDATA[웹사이트용 24시간 AI 상담봇과 맞춤 업무자동화(RPA)를 구축합니다. 물류 전표 정리, AI 화물배차, 엑셀·PC프로그램 자동입력, 견적·발주·고객관리 자동화 솔루션.]]></description>
+      <pubDate>Sun, 26 Oct 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://on.bizhelp.kr/automation</guid>
+    </item>
+    
+    <item>
+      <title>개인정보처리방침 | 비즈헬프 On</title>
+      <link>https://on.bizhelp.kr/privacy</link>
+      <description><![CDATA[비즈헬프 On의 상담 신청, 24시간 AI 상담, 고객 정보 보호 및 처리 방침 안내입니다.]]></description>
+      <pubDate>Sun, 26 Oct 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://on.bizhelp.kr/privacy</guid>
+    </item>
+  </channel>
+</rss>

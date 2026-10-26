@@ -130,3 +130,5 @@ Disallow: /
 # END Cloudflare Managed Content
 
 Sitemap: https://on.bizhelp.kr/sitemap.xml
+# RSS Feed
+Sitemap: https://on.bizhelp.kr/rss.xml
