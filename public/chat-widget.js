@@ -2,7 +2,7 @@
   const root = document.createElement('div');
   root.className = 'make-chat';
   root.innerHTML = `
-    <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="24시간 AI 상담 열기"><span class="make-chat-icon" aria-hidden="true">✦</span><span>24시간 AI 상담</span></button>
+    <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="24시간 AI 상담 열기"><span class="make-chat-icon" aria-hidden="true">AI</span><span>24시간 AI 상담</span></button>
     <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="비즈헬프 On AI 상담" hidden>
       <div class="make-chat-head">
         <div>

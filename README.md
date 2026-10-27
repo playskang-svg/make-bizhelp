@@ -22,3 +22,10 @@
 - 세션 스토리지에 고객 정보를 유지하여 재방문 시 대화를 바로 이어갈 수 있으며, 정보 변경 기능을 제공한다.
 - Worker(`/api/chat`)는 고객 정보를 수집해 `[CHAT_LEAD]` 로그를 기록하고, Anthropic 프롬프트에 고객 맞춤 호칭과 context를 주입한다.
 - Anthropic Messages API에는 `x-api-key` 헤더를 전달하며, 403(지역 제한)/5xx 발생 시 1회 재시도 및 Cloudflare Workers AI(`@cf/meta/llama-3.1-8b-instruct`)로 무중단 페일오버를 지원한다.
+
+## 홈 리디자인 (2026-10-27)
+
+- `public/index.html` + `public/site.css`가 홈 전체다. 구성: 마스트헤드 사진 → 회사 유형별 비교표(`#fit`) → 대표 적용 사례 영상(`#case`, `/img/case-before-after.mp4`) → 서비스 9종 스프레드(`#services`, 각각 사진 1장 + 이런 분께/무엇을/이렇게 진행) → 진행 과정 바 → 운영 수치 → 무료 진단 폼·달력(`#apply`) → CTA 띠 → 전화번호 푸터.
+- 디자인 규칙: 검정 바탕·크림슨 악센트, 세로 축 42%, 그라데이션·그림자·아이콘 카드 금지. `visual-design.css`·`visual-motion.js`는 `automation.html`만 쓴다.
+- 사진 `public/img/ph-*.webp`(10장)과 사례 영상은 AI 생성 연출 이미지다. 실제 고객 사진으로 교체 시 같은 파일명으로 덮어쓰면 된다. 1600 폭 원본 + 800 폭 축소본 한 쌍.
+- 폼·달력·`?service=` 선택·문자/카톡/메일 전송 로직은 이전과 같다(인라인 스크립트).
