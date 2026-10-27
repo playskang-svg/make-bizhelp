@@ -7,7 +7,7 @@
   --step-body:clamp(1.0625rem,1rem + .3vw,1.1875rem);
   --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
   --step-head:clamp(2rem,1.3rem + 3.2vw,3.75rem);
-  --step-display:clamp(2.75rem,1.5rem + 5.6vw,6.25rem);
+  --step-display:clamp(2.75rem,1rem + 4.6vw,6.25rem);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
@@ -44,7 +44,8 @@ h3{font-size:var(--step-lead);line-height:1.25;letter-spacing:-.02em;font-weight
 .tlink:hover{color:var(--accent)}
 
 /* top row */
-.top{display:grid;grid-template-columns:var(--axis) 1fr auto;align-items:center;padding:22px var(--m);position:sticky;top:0;z-index:20;background:var(--bg)}
+.top{display:grid;grid-template-columns:minmax(auto,var(--axis)) 1fr auto;gap:16px;align-items:center;padding:22px var(--m);position:sticky;top:0;z-index:20;background:var(--bg)}
+.top .btn{white-space:nowrap}
 .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
 .logo b{color:var(--accent)}
 .nav{display:flex;gap:clamp(14px,2vw,28px);font-weight:600;white-space:nowrap}
