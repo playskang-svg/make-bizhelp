@@ -71,7 +71,7 @@ h3{font-size:var(--step-lead);line-height:1.25;letter-spacing:-.02em;font-weight
 .hero-body h1 .line span{display:block;transform:translateY(110%);animation:rise .9s var(--ease) forwards}
 .hero-body h1 .line:nth-child(2) span{animation-delay:.11s}
 @keyframes rise{to{transform:none}}
-.hero-body .side{padding-right:clamp(16px,3vw,48px);max-width:34ch;opacity:0;animation:fade .7s .5s var(--ease) forwards}
+.hero-body .side{padding-right:clamp(16px,3vw,48px);max-width:34ch;align-self:end;opacity:0;animation:fade .7s .5s var(--ease) forwards}
 .hero-body .side p{font-size:var(--step-body)}
 .hero-what{font-size:var(--step-lead);line-height:1.35;margin-top:20px;max-width:30ch;opacity:0;animation:fade .7s .4s var(--ease) forwards}
 .film2{margin:8px 0 0}
