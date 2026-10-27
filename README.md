@@ -6,7 +6,7 @@
 
 - 독립 Cloudflare Worker와 `public/` 정적 사이트로 배포된다.
 - GitHub 원본은 비공개 저장소 `playskang-svg/make-bizhelp`의 `main` 브랜치다.
-- 배포: `npx wrangler deploy`
+- 배포: `main` 머지 → GitHub Actions(`.github/workflows/deploy.yml`)가 `wrangler deploy`. 즉시 재배포는 Actions → Run workflow. Secrets `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 필요
 - 로컬 테스트: `node --test tests/worker.test.mjs`
 
 ## 대표 서비스 및 우선 분야 (2026-10-25)
