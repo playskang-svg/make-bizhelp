@@ -1,0 +1,32 @@
+/* Hero: animated holographic AI-chat card (user request). Loaded after site.css. */
+.hero-stage{position:relative}
+.holo{position:absolute;right:calc(var(--m) + 24px);bottom:-40px;width:min(360px,calc(100% - 32px));z-index:3;border-radius:24px;padding:2px;
+  background:conic-gradient(from var(--holo-a,0deg),#ff7a8a,#ffd166,#7ae2c8,#7ab8ff,#c88bff,#ff7a8a);
+  animation:holo-spin 8s linear infinite,holo-float 6s ease-in-out infinite}
+.holo-in{border-radius:22px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px 18px 16px;position:relative;overflow:hidden;color:#111}
+.holo-in::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-60%);animation:holo-sheen 5s ease-in-out infinite;pointer-events:none}
+.holo-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:12px}
+.holo-dot{width:10px;height:10px;border-radius:50%;background:#19c37d;box-shadow:0 0 0 0 rgba(25,195,125,.5);animation:holo-pulse 1.8s ease-out infinite}
+.holo-head small{margin-left:auto;font-weight:500;color:#555;font-size:13px}
+.holo-msgs{display:grid;gap:8px;font-size:14px;line-height:1.45}
+.holo-m{max-width:88%;padding:9px 13px;border-radius:16px;background:#fff;opacity:0;transform:translateY(8px);animation:holo-in 12s ease-out infinite}
+.holo-m.me{background:#111;color:#fff;justify-self:end;border-bottom-right-radius:5px}
+.holo-m.bot{border-bottom-left-radius:5px;background:rgba(255,255,255,.95)}
+.holo-m:nth-child(1){animation-delay:.6s}
+.holo-m:nth-child(2){animation-delay:2.2s}
+.holo-m:nth-child(3){animation-delay:4.2s}
+.holo-m:nth-child(4){animation-delay:6s}
+.holo-typing{display:inline-flex;gap:4px;align-items:center;height:14px}
+.holo-typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:holo-blink 1.2s infinite}
+.holo-typing i:nth-child(2){animation-delay:.2s}.holo-typing i:nth-child(3){animation-delay:.4s}
+.holo-foot{margin-top:12px;font-size:13px;color:#555;display:flex;justify-content:space-between;align-items:center}
+.holo-foot b{color:#b11226}
+@property --holo-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes holo-spin{to{--holo-a:360deg}}
+@keyframes holo-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes holo-sheen{0%,60%,100%{transform:translateX(-60%)}30%{transform:translateX(60%)}}
+@keyframes holo-pulse{0%{box-shadow:0 0 0 0 rgba(25,195,125,.5)}100%{box-shadow:0 0 0 12px rgba(25,195,125,0)}}
+@keyframes holo-blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@keyframes holo-in{0%{opacity:0;transform:translateY(8px)}6%,85%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-4px)}}
+@media (max-width:900px){.holo{position:relative;right:auto;bottom:auto;width:100%;margin:-32px auto 0}}
+@media (prefers-reduced-motion:reduce){.holo,.holo-in::after,.holo-dot,.holo-typing i{animation:none}.holo-m{opacity:1;transform:none;animation:none}}
