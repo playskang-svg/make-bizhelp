@@ -50,7 +50,7 @@ const head = (title, desc, url, extra = '') => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/img/og-hook-v3.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=20261028y">
+<link rel="stylesheet" href="/site.css?v=20261028z">
 <link rel="stylesheet" href="/blog.css?v=${V}">
 ${extra}</head>
 <body class="blog">
