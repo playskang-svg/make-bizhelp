@@ -959,3 +959,16 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
 @media (prefers-reduced-motion:reduce){.ambient i,.ambient::before{animation:none}}
 .case{background:rgba(246,246,244,.72)}
 .field.apply{background:rgba(244,244,241,.72)}
+
+/* 고민으로 서비스 찾기 (consumer niche) */
+.seek{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;opacity:0;animation:fade .7s .45s var(--ease) forwards}
+.seek p{flex:1 1 100%;margin:0 0 4px;font-size:.9375rem;font-weight:700;color:rgba(255,255,255,.72)}
+.seek a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:.9375rem;font-weight:600;text-decoration:none;backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .2s}
+.seek a:hover,.seek a:focus-visible{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.seek-q{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.85);font-size:.875rem;line-height:1.4}
+.seek-q b{color:#fff}
+.fit3 .who-s{display:block;margin-bottom:6px;font-size:.875rem;color:var(--accent)}
+@media (max-width:640px){.seek a{flex:1 1 calc(50% - 4px);justify-content:center;text-align:center;padding:8px 10px;font-size:.875rem}}
+@media (prefers-reduced-motion:reduce){.seek{animation:none;opacity:1}}.any-pc{margin-top:18px;font-size:clamp(1rem,.95rem + .3vw,1.1875rem);line-height:1.55;color:rgba(255,255,255,.82);opacity:0;animation:fade .7s .35s var(--ease) forwards}
+.any-pc b{color:#fff;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--accent) 55%,transparent)}
+@media (prefers-reduced-motion:reduce){.any-pc{animation:none;opacity:1}}
