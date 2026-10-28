@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://on.bizhelp.kr/img/og-home-e6c9be43c9.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/site.css?v=20261029g">
+<link rel="stylesheet" href="/site.css?v=20261029h">
 <link rel="stylesheet" href="/chat-widget.css?v=20261025b">
 <link rel="canonical" href="https://on.bizhelp.kr/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -205,13 +205,13 @@
     </ul>
     <p class="what-cap">사례 · 물류회사 맞춤 사내프로그램</p>
     </div>
-    <div class="chat-ui rv" style="--i:3" data-ui aria-label="상담창 화면 예시">
-      <header>비즈헬프 자동 상담 <em>24시간 안내 중</em></header>
+    <div class="chat-ui rv" style="--i:3" aria-label="실시간 문의 입력창">
+      <header>실시간 문의하기 <em>지금 문의 가능</em></header>
       <div class="msgs">
         <p class="m me">에어컨 설치 문의요. 내일 방문 가능할까요?</p>
         <p class="m bot">네, 방문 가능합니다. 설치 전에는 실외기 자리와 배관 길이를 확인해 주세요. 방문 희망일과 연락처를 남겨 주시면 담당자가 내일 오전 중 일정을 확정해 드립니다.<small>오후 11:42 · 견적과 확정 일정은 담당자가 안내합니다</small></p>
       </div>
-      <footer><span>궁금한 내용을 입력해 주세요</span><b aria-hidden="true">↑</b></footer>
+      <footer><form class="chat-ask" data-chat-ask><label class="sr-only" for="chat-ask-q">문의 내용</label><input id="chat-ask-q" name="q" maxlength="600" placeholder="궁금한 내용을 입력해 주세요" required><button type="submit" aria-label="실시간 문의하기">↑</button></form></footer>
     </div>
     <div class="act rv" style="--i:6">
       <a class="btn" href="/?service=chatbot#apply">24시간 자동상담 지금 신청하기</a>
@@ -512,6 +512,7 @@
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  document.querySelectorAll('[data-chat-ask]').forEach(function(f){ f.addEventListener('submit', function(e){ e.preventDefault(); window.dispatchEvent(new CustomEvent('make-chat:ask', { detail: f.q.value })); f.reset(); }); });
   var navButton = $('nav-toggle'), nav = $('main-nav');
   navButton.onclick = function(){ var open = nav.classList.toggle('open'); navButton.setAttribute('aria-expanded', String(open)); navButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
   nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); navButton.setAttribute('aria-expanded', 'false'); }); });
@@ -567,7 +568,7 @@
     else alert('위 문구를 직접 복사해 카카오톡 ID newtr 에 보내 주세요.'); };
 })();
 </script>
-<script defer src="/chat-widget.js?v=20261028b"></script>
+<script defer src="/chat-widget.js?v=20261029a"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"edabfd5cb8544dc78bb648b50d7eb94d","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script>
 // 자막 받아쓰기: 한 글자씩 타이핑 → 잠시 멈춤 → 다음 마디

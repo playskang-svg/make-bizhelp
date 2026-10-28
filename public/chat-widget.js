@@ -2,11 +2,11 @@
   const root = document.createElement('div');
   root.className = 'make-chat';
   root.innerHTML = `
-    <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="24시간 자동 상담 열기"><span class="make-chat-icon" aria-hidden="true">자동</span><span>24시간 자동 상담</span></button>
-    <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="On비즈헬프 자동 상담" hidden>
+    <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="실시간 문의하기 열기"><span class="make-chat-icon" aria-hidden="true">문의</span><span>실시간 문의하기</span></button>
+    <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="On비즈헬프 실시간 문의" hidden>
       <div class="make-chat-head">
         <div>
-          <strong id="make-chat-header-title">비즈헬프 자동 상담</strong>
+          <strong id="make-chat-header-title">실시간 문의하기</strong>
           <small class="make-chat-status">연결 확인 중</small>
         </div>
         <a class="make-chat-human" href="/?service=chatbot#apply">상담신청 ↗</a>
@@ -22,7 +22,7 @@
           <div class="make-chat-lead-row"><input type="email" id="make-chat-lead-email" placeholder="이메일 주소" maxlength="60" required autocomplete="email"></div>
         </div>
         <p class="make-chat-lead-error" id="make-chat-lead-error" hidden></p>
-        <button class="make-chat-lead-submit" type="submit">자동 상담 시작하기 →</button>
+        <button class="make-chat-lead-submit" type="submit">실시간 문의 시작하기 →</button>
       </form>
 
       <!-- 대화 창 -->
@@ -90,14 +90,14 @@
     if (customer) {
       leadForm.hidden = true;
       chatBody.hidden = false;
-      title.textContent = `${customer.name}님 자동 상담`;
+      title.textContent = `${customer.name}님 실시간 문의`;
       if (log.children.length === 0) {
         addMessage('assistant', `안녕하세요, ${customer.name}님! 비즈헬프 자동 상담입니다.\n어떤 업무의 자동화나 24시간 상담봇 설치가 궁금하신가요?`);
       }
     } else {
       leadForm.hidden = false;
       chatBody.hidden = true;
-      title.textContent = '비즈헬프 자동 상담';
+      title.textContent = '실시간 문의하기';
     }
   }
 
@@ -113,7 +113,7 @@
     panel.hidden = !open;
     root.classList.toggle('is-open', open);
     launcher.setAttribute('aria-expanded', String(open));
-    launcher.setAttribute('aria-label', open ? '24시간 자동 상담 닫기' : '24시간 자동 상담 열기');
+    launcher.setAttribute('aria-label', open ? '실시간 문의하기 닫기' : '실시간 문의하기 열기');
     if (open) {
       fitViewport();
       close.focus({ preventScroll: true });
@@ -175,6 +175,7 @@
     updateScreen();
     setBusy(false);
     input.focus();
+    if (input.value.trim()) submit(input.value);
   });
 
   launcher.addEventListener('click', () => setOpen(panel.hidden));
@@ -184,6 +185,14 @@
       event.preventDefault();
       setOpen(true);
     });
+  });
+  // 페이지 안 문의 입력창에서 쓴 질문: 연락처를 받은 뒤(이미 받았으면 바로) 이어서 보낸다
+  window.addEventListener('make-chat:ask', event => {
+    input.value = String(event.detail || '').slice(0, 600);
+    input.dispatchEvent(new Event('input'));
+    setOpen(true);
+    if (customer) submit(input.value);
+    else leadName.focus();
   });
   close.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) setOpen(false); });

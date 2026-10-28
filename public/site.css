@@ -1106,3 +1106,9 @@ p,li,figcaption{text-wrap:pretty}
   .steps .st-d{justify-self:start}
   .steps li:not(:last-child)::after{content:"↓";right:auto;left:25px;top:auto;bottom:-20px}
 }
+
+.chat-ui .chat-ask{display:flex;gap:8px;flex:1;margin:0}
+.chat-ui .chat-ask input{flex:1;min-width:0;border:1px solid transparent;background:#fff;padding:8px 14px;border-radius:var(--r-pill);font:inherit;color:#111}
+.chat-ui .chat-ask input:focus{outline:none;border-color:var(--accent)}
+.chat-ui .chat-ask button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
