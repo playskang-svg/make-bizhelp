@@ -44,11 +44,11 @@ const head = (title, desc, url, extra = '') => `<!doctype html>
 <meta property="og:site_name" content="비즈헬프 On">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/img/og-hook.png">
+<meta property="og:image" content="${SITE}/img/og-hook-v2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}/img/og-hook.png">
+<meta name="twitter:image" content="${SITE}/img/og-hook-v2.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v=20261028t">
 <link rel="stylesheet" href="/blog.css?v=${V}">
@@ -116,7 +116,7 @@ function postPage(p, related) {
   const url = `${SITE}/blog/${p.slug}/`;
   const [svcName] = SERVICES[p.service];
   const max = Math.max(1, ...(p.bars || []).flatMap(b => [b.before, b.after]));
-  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: `${SITE}/img/og-hook.png`, author: { '@type': 'Organization', name: '비즈헬프 On' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: `${SITE}/img/og-hook-v2.png`, author: { '@type': 'Organization', name: '비즈헬프 On' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
   const faqLd = p.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c')}</script>\n` : '';
   return head(`${p.title} | 비즈헬프 On 블로그`, p.summary, url, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n${faqLd}`) + `
 <main class="post" data-svc="${p.service}">
