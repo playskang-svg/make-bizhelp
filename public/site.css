@@ -819,3 +819,10 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
   .duo .duo-arrow{left:50%;top:33.33%}
   .duo .duo-arrow.a2{left:50%;top:66.66%}
 }
+/* 3장면 정리: 칩은 위쪽 경계에, 영상은 조금 더 높게, 캡션은 한 단계 작게 */
+@media (min-width:641px){
+  .duo .clip .v{aspect-ratio:4/3}
+  .duo .duo-arrow{top:30%;height:34px;padding:0 13px;font-size:.8125rem}
+  .duo .clip figcaption{padding:0 18px 18px;font-size:.875rem}
+  .duo .clip figcaption b{font-size:1.0625rem}
+}
