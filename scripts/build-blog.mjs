@@ -50,12 +50,12 @@ const head = (title, desc, url, extra = '') => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/img/og-hook.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=20261028r">
+<link rel="stylesheet" href="/site.css?v=20261028s">
 <link rel="stylesheet" href="/blog.css?v=${V}">
 ${extra}</head>
 <body class="blog">
 <header class="top">
-  <a class="logo" href="/" aria-label="비즈헬프 On 홈">비즈헬프 <b>On</b></a>
+  <a class="logo" href="/" aria-label="비즈온 홈">비즈<b>On</b></a>
   <nav class="nav" aria-label="메인 메뉴">
     <a href="/#services">서비스</a>
     <a href="/#case">적용 사례</a>

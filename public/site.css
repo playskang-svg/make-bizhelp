@@ -918,3 +918,21 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
 }.proof .names .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:10px;padding:0 20px;border:1.5px solid var(--ink);border-radius:var(--r-pill);background:#fff;color:var(--ink);font-size:.9375rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
 .proof .names .pbtn:hover,.proof .names .pbtn:focus-visible{background:var(--ink);color:#fff}
 @media (max-width:640px){.proof .names p:has(.pbtn){grid-column:1/-1}.proof .names .pbtn{max-width:100%}}
+
+/* 히어로 패널: 반복작업·대시보드·AI 직원 3타일 */
+.hp3 .hp-h{font-size:1.125rem}
+.hp-tiles{display:grid;gap:10px}
+.hp-tile{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#f5f4f1;color:var(--ink);text-decoration:none;opacity:0;transform:translateX(18px);transition:background .2s,transform .2s}
+.hero-panel.go .hp-tile{animation:hp-in .6s var(--ease) forwards}
+.hero-panel.go .hp-tile:nth-child(2){animation-delay:.15s}
+.hero-panel.go .hp-tile:nth-child(3){animation-delay:.3s}
+@keyframes hp-in{to{opacity:1;transform:none}}
+.hp-tile:hover{background:var(--accent-tint)}
+.hp-ico{width:52px;height:52px;border-radius:14px;background:var(--accent);position:relative;box-shadow:0 10px 20px -10px rgba(177,18,38,.7)}
+.hp-ico::after{content:"";position:absolute;inset:13px;background:#fff;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.hp-t{display:grid;gap:3px;min-width:0}
+.hp-t b{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.hp-t span{font-size:.8125rem;color:#666;line-height:1.4;word-break:keep-all}
+.hp-tile em{font-style:normal;font-size:.8125rem;font-weight:800;color:var(--accent);background:#fff;border:1.5px solid var(--accent);border-radius:999px;padding:6px 11px;white-space:nowrap}
+@media (max-width:480px){.hp-tile{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px}.hp-ico{width:44px;height:44px}.hp-ico::after{inset:11px}.hp-tile em{grid-column:2;justify-self:start;padding:4px 10px}}
+@media (prefers-reduced-motion:reduce){.hp-tile{opacity:1;transform:none;animation:none!important}}
