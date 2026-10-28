@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://on.bizhelp.kr/img/og-hook-v3.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/site.css?v=20261028w">
+<link rel="stylesheet" href="/site.css?v=20261028x">
 <link rel="stylesheet" href="/chat-widget.css?v=20261025b">
 <link rel="canonical" href="https://on.bizhelp.kr/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -93,12 +93,13 @@
   <div class="wrap">
     <p id="voice-h" class="voice-k">자동화 후, 이런 말이 나오게 만듭니다</p>
     <figure class="voice-bubble">
+      <div class="voice-media" aria-hidden="true"><img src="/img/ba/logistics-after.webp" alt="" loading="lazy" decoding="async" class="on"><img src="/img/ba/care-after.webp" alt="" loading="lazy" decoding="async"><img src="/img/ba/chatbot-after.webp" alt="" loading="lazy" decoding="async"><img src="/img/ba/training-after.webp" alt="" loading="lazy" decoding="async"><img src="/img/case-home-poster.webp" alt="" loading="lazy" decoding="async"></div>
       <p class="voice-rec" aria-hidden="true"><i></i>자막</p>
       <blockquote>
         <p class="voice-line" aria-hidden="true"><span class="voice-t">이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!</span><span class="voice-caret"></span></p>
-        <ul class="sr"><li>“이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!” 물류 사무실 · 배차 담당</li><li>“밤에 온 문의가 아침엔 벌써 다 정리돼 있네.” 설치·수리 업체 사장님</li><li>“견적서 쓰던 저녁 시간이 통째로 생겼어요.” 인테리어 업체 실장님</li><li>“하루 종일 엑셀 붙여넣던 일이 10분이면 끝나요.” 쇼핑몰 운영 담당</li></ul>
+        <ul class="sr"><li>“이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!” 물류회사 사장님</li><li>“요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?” 도소매 유통 사장님</li><li>“밤에 온 문의가 아침엔 벌써 다 정리돼 있네?” 설치·수리 업체 사장님</li><li>“직원 안 늘렸는데, 주문이 늘어도 끄떡없네.” 쇼핑몰 사장님</li><li>“퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.” 학원 원장님</li></ul>
       </blockquote>
-      <figcaption class="voice-who" aria-hidden="true">물류 사무실 · 배차 담당</figcaption>
+      <figcaption class="voice-who" aria-hidden="true">물류회사 사장님</figcaption>
     </figure>
   </div>
 </section>
@@ -560,14 +561,14 @@
 // 자막 받아쓰기: 한 글자씩 타이핑 → 잠시 멈춤 → 다음 마디
 (function(){
   var box = document.querySelector('.voice-bubble'); if (!box) return;
-  var L = [["이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!","물류 사무실 · 배차 담당"],["밤에 온 문의가 아침엔 벌써 다 정리돼 있네.","설치·수리 업체 사장님"],["견적서 쓰던 저녁 시간이 통째로 생겼어요.","인테리어 업체 실장님"],["하루 종일 엑셀 붙여넣던 일이 10분이면 끝나요.","쇼핑몰 운영 담당"]];
-  var t = box.querySelector('.voice-t'), who = box.querySelector('.voice-who');
+  var L = [["이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!","물류회사 사장님"],["요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?","도소매 유통 사장님"],["밤에 온 문의가 아침엔 벌써 다 정리돼 있네?","설치·수리 업체 사장님"],["직원 안 늘렸는데, 주문이 늘어도 끄떡없네.","쇼핑몰 사장님"],["퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.","학원 원장님"]];
+  var t = box.querySelector('.voice-t'), who = box.querySelector('.voice-who'), media = [].slice.call(box.querySelectorAll('.voice-media img'));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var k = 0, i = 0, on = false, timer = null;
   function step(){
     if (!on) return;
     var s = L[k][0];
-    if (i === 0) { box.classList.add('typing'); box.classList.remove('done'); who.textContent = L[k][1]; }
+    if (i === 0) { box.classList.add('typing'); box.classList.remove('done'); who.textContent = L[k][1]; media.forEach(function(m, j){ m.classList.toggle('on', j === k); }); }
     t.textContent = s.slice(0, ++i);
     if (i < s.length) { timer = setTimeout(step, /[ ,.!?]/.test(s[i - 1]) ? 160 : 55 + Math.random() * 60); return; }
     box.classList.remove('typing'); box.classList.add('done');
