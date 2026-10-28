@@ -1004,3 +1004,35 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
 @keyframes promo-pop{50%{transform:scale(1.08)}}
 @media (max-width:640px){.promo{gap:6px 8px;padding:9px 12px}.promo-go{display:none}}
 @media (prefers-reduced-motion:reduce){.promo::after,.promo-b{animation:none}}
+/* 서비스 왼쪽 여백 모션: 자동 흐름 */
+.flowviz{display:none}
+@media (min-width:901px){
+  .svc-body:not(:has(.chat-ui)) .svc-who{align-self:stretch}
+  .flowviz{display:block;position:sticky;top:110px;margin-top:clamp(28px,3vw,44px);max-width:400px;padding:26px 26px 22px;border-radius:var(--r-lg);background:rgba(255,255,255,.55);border:1px solid rgba(17,17,17,.07);box-shadow:0 24px 60px -36px rgba(17,17,17,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+.fv-h{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:.8125rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.fv-h i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(177,18,38,.5);animation:fv-live 1.8s ease-out infinite}
+.fv-node{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--r-md);background:#fff;box-shadow:0 1px 0 var(--line),0 8px 20px -16px rgba(17,17,17,.4);font-weight:700;font-size:.9375rem;animation:fv-glow 4.5s calc(var(--n)*1.5s) ease-in-out infinite}
+.fv-node b{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-tint);color:var(--accent);font-size:.875rem}
+.fv-node[style*="--n:1"] b{background:var(--accent);color:#fff;border-radius:50%}
+.fv-node[style*="--n:1"] b::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 60%,var(--accent) 85%,transparent);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);animation:fv-spin 1.6s linear infinite}
+.fv-link{position:relative;display:block;width:2px;height:30px;margin-left:33px;background:var(--line-strong);opacity:.35;overflow:hidden}
+.fv-link::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--accent);border-radius:2px;animation:fv-flow 1.5s calc(var(--n)*1.5s + .9s) ease-in infinite}
+.fv-bars{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:22px;padding-top:14px;border-top:1px dashed var(--line-strong)}
+.fv-bars i{flex:1;height:30%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(177,18,38,.25));transform-origin:bottom;animation:fv-bar 2.4s ease-in-out infinite}
+.fv-bars i:nth-child(2n){animation-delay:-.6s;animation-duration:2.8s}
+.fv-bars i:nth-child(3n){animation-delay:-1.2s;animation-duration:2.1s}
+.fv-bars i:nth-child(4n+1){animation-delay:-1.8s}
+.fv-foot{margin:8px 0 0;font-size:.75rem;color:var(--muted)}
+@keyframes fv-live{70%{box-shadow:0 0 0 8px rgba(177,18,38,0)}100%{box-shadow:0 0 0 0 rgba(177,18,38,0)}}
+@keyframes fv-glow{0%,8%{box-shadow:0 0 0 1.5px var(--accent),0 12px 28px -14px rgba(177,18,38,.55);transform:translateX(4px)}30%,100%{transform:none}}
+@keyframes fv-spin{to{transform:rotate(1turn)}}
+@keyframes fv-flow{0%{top:-40%;opacity:0}20%{opacity:1}60%,100%{top:100%;opacity:0}}
+@keyframes fv-bar{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(2.6)}}
+@media (prefers-reduced-motion:reduce){.flowviz *,.flowviz *::before,.flowviz *::after{animation:none!important}}
+@media (min-width:901px){.flowviz{position:static;margin-top:28px;padding:20px 22px 16px}}
+.fv-h{margin-bottom:14px}
+.fv-node{padding:9px 12px}
+.fv-node b{width:34px;height:34px}
+.fv-link{height:20px;margin-left:28px}
+.fv-bars{height:40px;margin-top:16px;padding-top:10px}

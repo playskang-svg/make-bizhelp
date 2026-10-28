@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://on.bizhelp.kr/img/og-hook-v3.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/site.css?v=20261028u">
+<link rel="stylesheet" href="/site.css?v=20261028w">
 <link rel="stylesheet" href="/chat-widget.css?v=20261025b">
 <link rel="canonical" href="https://on.bizhelp.kr/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -579,6 +579,24 @@
     if (vis && !on) { on = true; step(); }
     else if (!vis && on) { on = false; clearTimeout(timer); }
   }, { threshold: .35 }).observe(box);
+})();
+</script>
+<script>
+// 서비스 왼쪽 빈 칸: 입력 → 자동 처리 → 결과 흐름 모션 (장식)
+(function(){
+  var F = {"svc-logistics":["전화·카톡·엑셀 요청","전표 자동 정리","배차 초안 → 승인"],"svc-field":["방문 문의 접수","일정·현장 기록","견적·정산 자료"],"svc-sales":["여러 채널 문의","유형 분류·이력","후속 연락 알림"],"svc-docs":["문의 내용","견적·발주서 초안","정산 대조 완료"],"svc-sites":["키워드 하나","지역별 페이지 생성","상담 문자 도착"],"svc-landing":["업종·브랜드","화면 구성","문의 버튼 연결"],"svc-training":["내 회사 사례 실습","직접 운영","스스로 확장"],"svc-care":["실행 상태 점검","양식·규칙 반영","매장별 대시보드"]};
+  Object.keys(F).forEach(function(id){
+    var who = document.querySelector('#' + id + ' .svc-who'); if (!who) return;
+    var s = F[id], d = document.createElement('div');
+    d.className = 'flowviz'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<p class="fv-h"><i></i>자동 흐름</p>' + s.map(function(t, i){
+      return '<div class="fv-node" style="--n:' + i + '"><b>' + (i === 1 ? 'AI' : i + 1) + '</b><span>' + t + '</span></div>' + (i < 2 ? '<span class="fv-link" style="--n:' + i + '"></span>' : '');
+    }).join('') + '<div class="fv-bars">' + '<i></i>'.repeat(9) + '</div><p class="fv-foot">처리 현황 · 실시간</p>';
+    who.appendChild(d);
+  });
+  // 오른쪽 열보다 길어져 새 빈칸을 만들면 빼 둔다
+  // shortcut: 로드 시 한 번만 판단, 창 크기를 바꿔도 다시 계산하지 않음
+  addEventListener('load', function(){ document.querySelectorAll('.flowviz').forEach(function(d){ var det = d.closest('.svc-body').querySelector('.svc-detail'); if (d.offsetHeight && d.getBoundingClientRect().bottom > det.getBoundingClientRect().bottom + 8) d.remove(); }); });
 })();
 </script>
 </body>
