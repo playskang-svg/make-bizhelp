@@ -33,7 +33,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'bot-case-dialog';
   dialog.setAttribute('aria-labelledby', 'bot-case-title');
-  dialog.innerHTML = `<div class="bot-case-sheet"><header><span>적용 시나리오 · 예시</span><button class="bot-case-close" type="button" aria-label="사례 카드 닫기">×</button></header><span class="bot-case-industry"></span><h2 id="bot-case-title"></h2><div class="bot-case-conversation"><span>이런 질문이 들어오면</span><p class="bot-case-question"></p><span>AI 상담봇의 역할</span><p class="bot-case-answer"></p></div><div class="bot-case-change"><div><b>도입 전</b><p class="bot-case-before"></p></div><div><b>이렇게 활용</b><p class="bot-case-after"></p></div></div><div class="bot-case-effect"><b>기대 효과</b><p></p></div><p class="bot-case-human"></p><a class="btn" href="/?service=chatbot#apply">우리 사이트 적용 상담 ↗</a><small>실제 고객 실적이나 성과 수치를 제시하는 사례가 아닙니다.</small></div>`;
+  dialog.innerHTML = `<div class="bot-case-sheet"><header><span>적용 시나리오 · 예시</span><button class="bot-case-close" type="button" aria-label="사례 카드 닫기">×</button></header><span class="bot-case-industry"></span><h2 id="bot-case-title"></h2><div class="bot-case-conversation"><span>이런 질문이 들어오면</span><p class="bot-case-question"></p><span>자동 상담 시스템의 역할</span><p class="bot-case-answer"></p></div><div class="bot-case-change"><div><b>도입 전</b><p class="bot-case-before"></p></div><div><b>이렇게 활용</b><p class="bot-case-after"></p></div></div><div class="bot-case-effect"><b>기대 효과</b><p></p></div><p class="bot-case-human"></p><a class="btn" href="/?service=chatbot#apply">우리 사이트 적용 상담 ↗</a><small>실제 고객 실적이나 성과 수치를 제시하는 사례가 아닙니다.</small></div>`;
   document.body.append(dialog);
   buttons.forEach(button => button.addEventListener('click', () => {
     const data = cases[button.dataset.botCase];
