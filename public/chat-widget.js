@@ -9,7 +9,7 @@
           <strong id="make-chat-header-title">비즈헬프 자동 상담</strong>
           <small class="make-chat-status">연결 확인 중</small>
         </div>
-        <a class="make-chat-human" href="/?service=chatbot#apply">무료 진단 ↗</a>
+        <a class="make-chat-human" href="/?service=chatbot#apply">상담신청 ↗</a>
         <button class="make-chat-close" type="button" aria-label="상담창 닫기">×</button>
       </div>
 
@@ -228,7 +228,7 @@
       });
       const data = await response.json();
       if (!response.ok || !data.answer) {
-        addMessage('notice', data.error || '답변을 받지 못했습니다. 무료 진단 신청을 이용해 주세요.');
+        addMessage('notice', data.error || '답변을 받지 못했습니다. 상담신청을 이용해 주세요.');
       } else {
         addMessage('assistant', data.answer);
         history.push({ role: 'user', content: question }, { role: 'assistant', content: data.answer });
@@ -250,7 +250,7 @@
     .then(data => {
       available = Boolean(data?.available);
       setBusy(false);
-      if (!available) addMessage('notice', '자동 상담 연결을 준비 중입니다. 무료 진단 신청이나 전화 문의를 이용해 주세요.');
+      if (!available) addMessage('notice', '자동 상담 연결을 준비 중입니다. 상담신청이나 전화 문의를 이용해 주세요.');
     })
-    .catch(() => { setBusy(false); addMessage('notice', '연결을 확인하지 못했습니다. 무료 진단 신청을 이용해 주세요.'); });
+    .catch(() => { setBusy(false); addMessage('notice', '연결을 확인하지 못했습니다. 상담신청을 이용해 주세요.'); });
 })();
