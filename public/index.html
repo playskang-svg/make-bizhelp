@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://on.bizhelp.kr/img/og-business.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/site.css?v=20261028d">
+<link rel="stylesheet" href="/site.css?v=20261028f">
 <link rel="stylesheet" href="/chat-widget.css?v=20261025b">
 <link rel="canonical" href="https://on.bizhelp.kr/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -126,12 +126,16 @@
 </section>
 
 <section class="case" id="case" aria-labelledby="case-h">
-  <div class="film rv">
-    <video id="case-film" autoplay muted loop playsinline preload="metadata" poster="/img/case-before-after-poster.jpg" width="1280" height="720" aria-label="밤에 전표를 정리하던 사장이 다음 날 아침 자동으로 정리된 배차표와 AI 상담 기록을 확인하는 장면">
-      <source src="/img/case-before-after.mp4" type="video/mp4">
-    </video>
-  </div>
   <div class="wrap case-body">
+    <div class="duo rv" role="group" aria-label="같은 사람의 AI 직원 도입 전과 후">
+      <figure class="clip before">
+        <div class="v"><video autoplay muted loop playsinline preload="metadata" poster="/img/case-before-poster.webp" width="640" height="360" aria-label="밤늦게 사무실에서 쌓인 전표와 문의를 손으로 정리하며 지친 사장"><source src="/img/case-before.mp4" type="video/mp4"></video><span class="tag">도입 전</span><figcaption><b>밤 11시, 전표와 문의를 손으로 정리</b>퇴근 시간이 지나도 책상을 떠나지 못합니다.</figcaption><i class="prog" aria-hidden="true"></i></div>
+      </figure>
+      <span class="duo-arrow" aria-hidden="true">AI 도입</span>
+      <figure class="clip after">
+        <div class="v"><video autoplay muted loop playsinline preload="metadata" poster="/img/case-after-poster.webp" width="640" height="360" aria-label="같은 사장이 다음 날 아침 AI가 정리해 둔 배차표와 상담 기록을 노트북으로 확인하는 장면"><source src="/img/case-after.mp4" type="video/mp4"></video><span class="tag">AI 직원 도입 후</span><figcaption><b>아침 9시, 정리된 배차표를 확인하고 승인</b>밤사이 AI가 문의 접수와 전표 정리를 끝내 둡니다.</figcaption><i class="prog" aria-hidden="true"></i></div>
+      </figure>
+    </div>
     <div class="case-head rv">
       <h2 id="case-h">밤의 전표 더미가, 아침의 승인 한 번으로</h2>
       <p class="lead">같은 책상, 같은 사람입니다. 바뀐 것은 밤에 사람이 하던 일을 아침에 시스템이 끝내 놓는다는 것뿐입니다.</p>
@@ -157,10 +161,6 @@
           </ul>
         </div>
       </div>
-      <figure class="film2 rv" style="--i:2">
-        <video autoplay muted loop playsinline preload="none" poster="/img/case-after-satisfied-poster.jpg" width="1280" height="720" aria-label="도입 후 퇴근길에 휴대전화로 AI 상담 처리를 확인하고 다음 날 정리된 문의 목록을 보며 만족하는 사장"><source src="/img/case-after-satisfied.mp4" type="video/mp4"></video>
-        <figcaption>도입 후: 퇴근하면서 문의를 걱정하지 않고, 아침에는 정리된 목록만 확인합니다.</figcaption>
-      </figure>
       <div class="act rv" style="--i:4"><a class="btn" href="/?service=logistics#apply">우리 회사 사례로 진단받기</a><a class="tlink" href="#services">서비스별로 보기</a></div>
     </div>
   </div>
@@ -196,7 +196,6 @@
     </div>
     <div class="act rv" style="--i:6">
       <a class="btn" href="/?service=chatbot#apply">우리 사이트 설치 상담</a>
-      <a class="tlink" href="/?service=chatbot#apply" data-open-chat>이 사이트에서 직접 체험</a>
     </div>
   </div>
 </section>
@@ -462,12 +461,13 @@
   if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 }); document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); }); }
   else document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
 
-  // 사례 영상: 움직임 줄이기 설정이면 자동재생하지 않는다. 영상을 누르면 멈춤/재생
-  var film = $('case-film');
-  if (film) {
+  // 사례 전/후 영상: 움직임 줄이기 설정이면 자동재생하지 않는다. 영상을 누르면 멈춤/재생
+  document.querySelectorAll('.clip video').forEach(function(film){
     if (reduce) { film.removeAttribute('autoplay'); film.pause(); }
     film.addEventListener('click', function(){ if (film.paused) film.play(); else film.pause(); });
-  }
+    var bar = film.parentNode.querySelector('.prog');
+    if (bar && !reduce) film.addEventListener('timeupdate', function(){ if (film.duration) bar.style.transform = 'scaleX(' + (film.currentTime / film.duration) + ')'; });
+  });
 
   // 달력: 원하는 날짜를 고르면 신청 폼의 희망 일정에 들어간다
   var now = new Date(), y = now.getFullYear(), m = now.getMonth(), sel = null;

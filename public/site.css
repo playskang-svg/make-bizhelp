@@ -593,3 +593,55 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
   .as-item,.as-res{padding:9px 12px}
   .as-item small,.as-res small{display:none}
 }
+
+/* 사례: 같은 사람의 도입 전/후 영상을 작게 나란히 */
+.case{padding-top:clamp(56px,7vw,112px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px)}
+.clip{margin:0;display:grid;gap:12px;align-content:start}
+.clip .v{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;border-radius:var(--r-lg);background:var(--surface-2)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.clip .tag{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:.8125rem;font-weight:700;line-height:1;background:rgba(17,17,17,.72);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.clip.after .tag{background:var(--accent)}
+.clip.after .v{box-shadow:0 0 0 2px var(--accent)}
+.clip figcaption{font-size:.9375rem;line-height:1.55;color:var(--muted)}
+.clip figcaption b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+@media (max-width:640px){
+  .duo{grid-template-columns:1fr;gap:20px}
+  .clip .v{aspect-ratio:16/9}
+  .clip .tag{height:28px;font-size:.75rem;left:10px;top:10px}
+}
+/* 전/후 영상: 캡션을 영상 안으로, 등장·진행 효과 */
+.duo{position:relative}
+.clip .v{aspect-ratio:16/10;isolation:isolate}
+.clip .v::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(10,10,10,.82) 0%,rgba(10,10,10,.35) 38%,rgba(10,10,10,0) 62%)}
+.clip video{transition:transform 1.2s var(--ease)}
+.clip:hover video{transform:scale(1.04)}
+.clip .tag{z-index:2}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 clamp(16px,2vw,24px) clamp(18px,2.2vw,26px);color:rgba(255,255,255,.82);font-size:.9375rem;line-height:1.5;pointer-events:none}
+.clip figcaption b{color:#fff;font-size:clamp(1.0625rem,.95rem + .45vw,1.3125rem);line-height:1.35;letter-spacing:-.02em;margin-bottom:4px}
+.clip .prog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.9);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+.clip.after .prog{background:var(--accent)}
+.clip.after .v{box-shadow:none}
+.duo-arrow{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:var(--accent);font-size:.875rem;font-weight:800;line-height:1;box-shadow:0 10px 30px -10px rgba(17,17,17,.45)}
+.duo-arrow::after{content:"→";font-size:1rem}
+/* 등장: 왼쪽 → 화살표 → 오른쪽 순서, 캡션은 아래에서 올라온다 */
+.js .duo.rv{opacity:1;transform:none}
+.js .duo .clip{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .duo .clip.after{transition-delay:.35s}
+.js .duo .duo-arrow{opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .5s .25s var(--ease),transform .5s .25s cubic-bezier(.3,1.6,.5,1)}
+.js .duo figcaption{opacity:0;transform:translateY(14px);transition:opacity .6s .45s var(--ease),transform .6s .45s var(--ease)}
+.js .duo .clip.after figcaption{transition-delay:.8s}
+.js .duo.in .clip,.js .duo.in figcaption{opacity:1;transform:none}
+.js .duo.in .duo-arrow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){
+  .js .duo .clip,.js .duo figcaption,.js .duo .duo-arrow{opacity:1;transition:none}
+  .js .duo .clip,.js .duo figcaption{transform:none}
+  .js .duo .duo-arrow{transform:translate(-50%,-50%)}
+  .clip video{transition:none}
+}
+@media (max-width:640px){
+  .duo{gap:14px}
+  .clip .v{aspect-ratio:16/10}
+  .clip figcaption{font-size:.875rem}
+  .duo-arrow{height:34px;padding:0 13px;font-size:.8125rem}
+}
