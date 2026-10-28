@@ -433,12 +433,6 @@
           <button type="button" id="kid" class="tlink" style="background:none;border:0;padding:0;cursor:pointer;text-align:left">카카오톡 ID newtr 복사</button>
         </div>
       </div>
-      <div class="calendar rv" style="--i:1" id="schedule">
-        <h3 style="margin-bottom:16px">희망 일정 고르기</h3>
-        <div class="ym"><button type="button" id="pv">이전</button><span id="ym"></span><button type="button" id="nx">다음</button></div>
-        <div class="grid7" id="grid"></div>
-        <div class="foot"><span class="small">오늘 <span id="td"></span></span><a class="btn ghost" href="#apply" id="pick">이 날짜로 신청</a></div>
-      </div>
     </div>
     <div class="main">
       <form id="f" class="form rv" style="--i:1" onsubmit="return false">
@@ -449,7 +443,7 @@
         <label>상담 분야<select id="area"><option>업무자동화</option><option>마케팅 자동화</option></select></label>
         <label>관심 업무<select id="interest"><option value="미정">아직 정하지 못했어요</option><option>자동 상담 시스템</option><option>물류 업무</option><option>설치·수리 업무</option><option>영업·고객관리</option><option>견적</option><option>발주</option><option>고객응대</option><option>문서처리</option><option>정산</option><option>자동화 에이전트</option><option>월 유지관리</option></select></label>
         <fieldset><legend>원하는 방식</legend><div class="radios"><label><input type="radio" name="tr" value="자동화 구축" checked>자동화 구축</label><label><input type="radio" name="tr" value="직접 만들기 교육">직접 만들기 교육</label></div></fieldset>
-        <label class="full">희망 일정<input id="dt" placeholder="왼쪽 달력에서 고르면 채워집니다"></label>
+        <label class="full">희망 일정<input id="dt" placeholder="예: 다음 주 화요일 오후 (선택)"></label>
         <label class="full">현재 업무·사용 도구·문의 내용<textarea id="ms" rows="5"></textarea></label>
         <p class="small full">버튼을 누르면 기기의 문자·메일 앱이 열리거나 카카오톡에 붙여넣을 문구가 복사됩니다. 자동 제출되지는 않습니다.</p>
         <div class="sendrow">
@@ -526,29 +520,6 @@
     var bar = film.parentNode.querySelector('.prog');
     if (bar && !reduce) film.addEventListener('timeupdate', function(){ if (film.duration) bar.style.transform = 'scaleX(' + (film.currentTime / film.duration) + ')'; });
   });
-
-  // 달력: 원하는 날짜를 고르면 신청 폼의 희망 일정에 들어간다
-  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), sel = null;
-  var W = ['일','월','화','수','목','금','토'];
-  function pad(n){ return (n < 10 ? '0' : '') + n; }
-  $('td').textContent = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
-  function render(){
-    $('ym').textContent = y + '년 ' + (m + 1) + '월';
-    var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), h = '';
-    W.forEach(function(w){ h += '<div class="w">' + w + '</div>'; });
-    for (var i = 0; i < first; i++) h += '<div></div>';
-    for (var d = 1; d <= days; d++) {
-      var dt = new Date(y, m, d), past = dt < new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      var cls = 'd' + (past ? ' off' : '') + (dt.getDay() === 0 ? ' sun' : '') + (dt.toDateString() === now.toDateString() ? ' today' : '') + (sel && dt.toDateString() === sel.toDateString() ? ' sel' : '');
-      h += '<button type="button" class="' + cls + '" data-d="' + d + '" aria-label="' + y + '년 ' + (m + 1) + '월 ' + d + '일 선택" aria-pressed="' + Boolean(sel && dt.toDateString() === sel.toDateString()) + '"' + (past ? ' disabled' : '') + '>' + d + '</button>';
-    }
-    $('grid').innerHTML = h;
-  }
-  $('grid').addEventListener('click', function(e){ var el = e.target.closest('.d'); if (!el || el.disabled) return; var fromKeyboard = e.detail === 0; sel = new Date(y, m, +el.dataset.d); render(); $('dt').value = y + '-' + pad(m + 1) + '-' + pad(sel.getDate()) + ' (' + W[sel.getDay()] + ')'; if (fromKeyboard) $('grid').querySelector('[data-d="' + sel.getDate() + '"]').focus(); });
-  $('pv').onclick = function(){ m--; if (m < 0) { m = 11; y--; } render(); };
-  $('nx').onclick = function(){ m++; if (m > 11) { m = 0; y++; } render(); };
-  $('pick').onclick = function(e){ if (!sel) { e.preventDefault(); alert('날짜를 먼저 골라 주세요'); } };
-  render();
 
   // 트랙 버튼 → 폼의 방식 선택
   document.querySelectorAll('[data-track]').forEach(function(a){ a.addEventListener('click', function(){ document.querySelectorAll('input[name=tr]').forEach(function(r){ r.checked = r.value === a.dataset.track; }); }); });
