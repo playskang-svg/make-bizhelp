@@ -803,3 +803,19 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
   .hero-copy h1 .line span{white-space:normal}
   .ba-change{top:30%}
 }
+
+/* 사례: 제목 아래 3장면(도입 전 → 도입 후 아침 → 퇴근 후 저녁) */
+.duo{grid-template-columns:repeat(3,1fr)}
+.duo .duo-arrow{left:33.33%}
+.duo .duo-arrow.a2{left:66.66%}
+.clip.home .tag{background:#1f7a4d}
+.clip.home .prog{background:#3ecf8e}
+.js .duo .clip.home{transition-delay:.7s}
+.js .duo .clip.home figcaption{transition-delay:1.15s}
+.js .duo .duo-arrow.a2{transition-delay:.6s}
+@media (max-width:1000px) and (min-width:641px){.clip figcaption{font-size:.8125rem}.clip figcaption b{font-size:.9375rem}}
+@media (max-width:640px){
+  .duo{grid-template-columns:1fr}
+  .duo .duo-arrow{left:50%;top:33.33%}
+  .duo .duo-arrow.a2{left:50%;top:66.66%}
+}

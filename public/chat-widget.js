@@ -2,11 +2,11 @@
   const root = document.createElement('div');
   root.className = 'make-chat';
   root.innerHTML = `
-    <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="24시간 AI 상담 열기"><span class="make-chat-icon" aria-hidden="true">AI</span><span>24시간 AI 상담</span></button>
-    <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="비즈헬프 On AI 상담" hidden>
+    <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="24시간 자동 상담 열기"><span class="make-chat-icon" aria-hidden="true">자동</span><span>24시간 자동 상담</span></button>
+    <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="비즈헬프 On 자동 상담" hidden>
       <div class="make-chat-head">
         <div>
-          <strong id="make-chat-header-title">비즈헬프 AI 상담</strong>
+          <strong id="make-chat-header-title">비즈헬프 자동 상담</strong>
           <small class="make-chat-status">연결 확인 중</small>
         </div>
         <a class="make-chat-human" href="/?service=chatbot#apply">무료 진단 ↗</a>
@@ -15,14 +15,14 @@
 
       <!-- 리드 입력 단계 (성함/연락처/이메일) -->
       <form class="make-chat-lead" id="make-chat-lead-form">
-        <p class="make-chat-lead-desc">성함과 연락처를 남겨주시면 귀사에 맞춘 AI 상담이 바로 시작됩니다.</p>
+        <p class="make-chat-lead-desc">성함과 연락처를 남겨주시면 귀사에 맞춘 자동 상담이 바로 시작됩니다.</p>
         <div class="make-chat-lead-fields">
           <div class="make-chat-lead-row"><input type="text" id="make-chat-lead-name" placeholder="성함 / 담당자명" maxlength="30" required autocomplete="name"></div>
           <div class="make-chat-lead-row"><input type="tel" id="make-chat-lead-phone" placeholder="연락처 (예: 010-1234-5678)" maxlength="20" required autocomplete="tel"></div>
           <div class="make-chat-lead-row"><input type="email" id="make-chat-lead-email" placeholder="이메일 주소" maxlength="60" required autocomplete="email"></div>
         </div>
         <p class="make-chat-lead-error" id="make-chat-lead-error" hidden></p>
-        <button class="make-chat-lead-submit" type="submit">AI 상담 시작하기 →</button>
+        <button class="make-chat-lead-submit" type="submit">자동 상담 시작하기 →</button>
       </form>
 
       <!-- 대화 창 -->
@@ -35,8 +35,8 @@
             <button class="make-chat-send" type="submit" aria-label="질문 보내기" disabled>↑</button>
           </div>
           <div class="make-chat-privacy">
-            <label class="make-chat-consent"><input type="checkbox" checked required><span>AI 답변을 위한 전송 동의</span></label>
-            <a href="/privacy" aria-label="AI 상담 개인정보 처리 안내">안내</a>
+            <label class="make-chat-consent"><input type="checkbox" checked required><span>자동 상담 답변을 위한 전송 동의</span></label>
+            <a href="/privacy" aria-label="자동 상담 개인정보 처리 안내">안내</a>
           </div>
           <p class="make-chat-hint">계약서 등 민감한 기밀 자료는 입력하지 마세요.</p>
         </form>
@@ -90,14 +90,14 @@
     if (customer) {
       leadForm.hidden = true;
       chatBody.hidden = false;
-      title.textContent = `${customer.name}님 AI 상담`;
+      title.textContent = `${customer.name}님 자동 상담`;
       if (log.children.length === 0) {
-        addMessage('assistant', `안녕하세요, ${customer.name}님! 비즈헬프 AI입니다.\n어떤 업무의 자동화나 24시간 상담봇 설치가 궁금하신가요?`);
+        addMessage('assistant', `안녕하세요, ${customer.name}님! 비즈헬프 자동 상담입니다.\n어떤 업무의 자동화나 24시간 상담봇 설치가 궁금하신가요?`);
       }
     } else {
       leadForm.hidden = false;
       chatBody.hidden = true;
-      title.textContent = '비즈헬프 AI 상담';
+      title.textContent = '비즈헬프 자동 상담';
     }
   }
 
@@ -113,7 +113,7 @@
     panel.hidden = !open;
     root.classList.toggle('is-open', open);
     launcher.setAttribute('aria-expanded', String(open));
-    launcher.setAttribute('aria-label', open ? '24시간 AI 상담 닫기' : '24시간 AI 상담 열기');
+    launcher.setAttribute('aria-label', open ? '24시간 자동 상담 닫기' : '24시간 자동 상담 열기');
     if (open) {
       fitViewport();
       close.focus({ preventScroll: true });
@@ -250,7 +250,7 @@
     .then(data => {
       available = Boolean(data?.available);
       setBusy(false);
-      if (!available) addMessage('notice', 'AI 상담 연결을 준비 중입니다. 무료 진단 신청이나 전화 문의를 이용해 주세요.');
+      if (!available) addMessage('notice', '자동 상담 연결을 준비 중입니다. 무료 진단 신청이나 전화 문의를 이용해 주세요.');
     })
     .catch(() => { setBusy(false); addMessage('notice', '연결을 확인하지 못했습니다. 무료 진단 신청을 이용해 주세요.'); });
 })();
