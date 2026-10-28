@@ -1,4 +1,11 @@
 (function () {
+  // 상단 메뉴 열기/닫기 (홈과 같은 동작)
+  var navButton = document.getElementById('nav-toggle'), nav = document.getElementById('main-nav');
+  if (navButton && nav) {
+    navButton.onclick = function () { var open = nav.classList.toggle('open'); navButton.setAttribute('aria-expanded', String(open)); navButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); navButton.setAttribute('aria-expanded', 'false'); }); });
+  }
+
   function toast(t) {
     var el = document.createElement('div');
     el.className = 'toast'; el.textContent = t; document.body.appendChild(el);
@@ -57,7 +64,7 @@
   if (!dlg) return;
   var msg = form.querySelector('.lead-msg'), btn = form.querySelector('.lead-submit');
   document.querySelectorAll('[data-lead]').forEach(function (b) {
-    b.addEventListener('click', function () { msg.textContent = ''; msg.className = 'lead-msg'; dlg.showModal(); form.phone.focus(); });
+    b.addEventListener('click', function (e) { e.preventDefault(); msg.textContent = ''; msg.className = 'lead-msg'; dlg.showModal(); form.phone.focus(); });
   });
   dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });

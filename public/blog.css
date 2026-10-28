@@ -1,11 +1,5 @@
 /* 블로그 목록·글 페이지 (site.css 토큰 위에 얹음) */
-.blog .top{grid-template-columns:auto 1fr auto}
-.blog .nav{justify-content:center}
 .blog .nav a[aria-current]{color:var(--accent);font-weight:700}
-@media (max-width:900px){
-  .blog .top{grid-template-columns:1fr auto;row-gap:10px}
-  .blog .nav{display:flex!important;position:static;grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;gap:20px;padding:2px 0;background:none;box-shadow:none;transform:none;opacity:1;visibility:visible;flex-direction:row;height:auto}
-}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .post,.blog-index{max-width:780px;margin:0 auto;padding:28px 16px 40px}

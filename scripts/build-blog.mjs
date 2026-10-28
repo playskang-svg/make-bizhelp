@@ -7,7 +7,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'public', 'blog');
 const SITE = 'https://on.bizhelp.kr';
 const DATE = process.env.BLOG_DATE || new Date().toISOString().slice(0, 10);
-const V = '20261028a';
+const V = '20261029c';
 
 const SERVICES = {
   chatbot: ['24시간 자동 상담', '/?service=chatbot#apply'],
@@ -51,20 +51,24 @@ const head = (title, desc, url, extra = '') => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/img/og-hook-v4.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=20261029a">
+<link rel="stylesheet" href="/site.css?v=20261029f">
 <link rel="stylesheet" href="/blog.css?v=${V}">
 ${extra}</head>
 <body class="blog">
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="promo" href="/?service=landing#apply"><span class="promo-b">선착순</span><span class="promo-t">홈페이지·소개·랜딩페이지 <b>무료제작!</b></span><span class="promo-go" aria-hidden="true">신청하기 →</span></a>
 <header class="top">
   <a class="logo" href="/" aria-label="On비즈헬프 홈"><b>On</b>비즈헬프</a>
-  <nav class="nav" aria-label="메인 메뉴">
-    <a href="/#services" data-ico="box">서비스</a>
+  <nav class="nav" id="main-nav" aria-label="메인 메뉴">
+    <a href="/#fit" data-ico="user">누구에게 맞나</a>
     <a href="/#case" data-ico="layout">적용 사례</a>
+    <a href="/#services" data-ico="box">서비스</a>
+    <a href="/#process" data-ico="list">진행 과정</a>
     <a href="/automation" data-ico="sync">자동화 상세</a>
     <a href="/blog/" data-ico="doc" aria-current="page">블로그</a>
   </nav>
-  <button class="btn" type="button" data-lead>상담신청</button>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="메뉴 열기"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-label">메뉴</span></button>
+  <a class="btn" href="/#apply" data-lead>지금 상담신청</a>
 </header>
 `;
 
