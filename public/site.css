@@ -1050,3 +1050,13 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
   .voice blockquote,.voice-who{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.voice-media img{transition:none}}
+
+/* 상단 띠: 얇게, 헤더와 함께 고정 */
+:root{--promo-h:34px}
+.promo{position:sticky;top:0;height:var(--promo-h);padding:0 var(--m);flex-wrap:nowrap;white-space:nowrap;font-size:.875rem;gap:8px}
+.promo-b{padding:1px 8px;font-size:.6875rem}
+.promo-go{padding:1px 10px;font-size:.75rem}
+.top{top:var(--promo-h)}
+section[id],[id]{scroll-margin-top:calc(88px + var(--promo-h))}
+@media (max-width:640px){:root{--promo-h:32px}.promo{font-size:.8125rem;padding:0 10px}}
+@media (max-width:359px){.promo{font-size:.75rem}}
