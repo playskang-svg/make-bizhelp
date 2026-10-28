@@ -3,7 +3,7 @@
   root.className = 'make-chat';
   root.innerHTML = `
     <button class="make-chat-launch" type="button" aria-expanded="false" aria-controls="make-chat-panel" aria-label="실시간 문의하기 열기"><span class="make-chat-icon" aria-hidden="true">문의</span><span>실시간 문의하기</span></button>
-    <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="On비즈헬프 실시간 문의" hidden>
+    <div class="make-chat-panel" id="make-chat-panel" role="dialog" aria-label="비즈헬프온 실시간 문의" hidden>
       <div class="make-chat-head">
         <div>
           <strong id="make-chat-header-title">실시간 문의하기</strong>
