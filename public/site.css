@@ -413,3 +413,72 @@ html.case-open{overflow:hidden}
   .cta .band .small{margin-top:18px}
   .foot .big{font-size:13vw}
 }
+
+/* 2026-10-28 2차: 글꼴 톤, 입력칸, 하단 연락처 크기, 상담창 밝은 테마 */
+body{color:#1a1a1a;font-feature-settings:"ss06"}
+h2{line-height:1.16;letter-spacing:-.03em}
+.hero-body h1{font-weight:750;letter-spacing:-.035em;line-height:1.08}
+.proof .names p strong,.grid7 .d,.calendar .ym{font-variant-numeric:tabular-nums}
+.svc .who b,.fit3 .first b{font-weight:700}
+
+/* form fields: one height, one border, clear focus */
+.form{gap:20px 16px}
+.form label,.form legend{font-size:.9375rem;font-weight:600;color:#222;gap:8px}
+.form input,.form select,.form textarea{min-height:52px;padding:0 16px;border:1px solid #d9d9d4;border-radius:12px;background:#fff;font-size:1rem;line-height:1.4;color:#111;-webkit-appearance:none;appearance:none}
+.form textarea{padding:14px 16px;min-height:132px;resize:vertical;line-height:1.6}
+.form select{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center}
+.form input::placeholder,.form textarea::placeholder{color:#a3a39e}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+.form .radios label{min-height:46px;padding:0 18px;border-width:1px;border-color:#d9d9d4;font-weight:600}
+.form .radios input{-webkit-appearance:auto;appearance:auto;min-height:0;accent-color:#fff}
+.msgbox{border-width:1px;border-color:#d9d9d4}
+.calendar .ym button{border-width:1px;border-color:#d9d9d4}
+
+/* footer: the number is a contact line, not a poster */
+.foot .big{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.5rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;display:inline-block}
+.foot .big::before{content:"전화 상담";display:block;margin-bottom:6px;font-size:.875rem;font-weight:600;letter-spacing:0;color:#9a9a9a}
+footer.foot{gap:48px}
+
+/* AI 상담창: 홈에서는 페이지와 같은 밝은 톤 (automation 페이지는 기존 어두운 톤 유지) */
+body .make-chat{color:#111}
+body .make-chat-panel{background:#fff;border:1px solid rgba(17,17,17,.1);box-shadow:0 24px 60px -20px rgba(17,17,17,.35)}
+body .make-chat-head{background:#fff;border-bottom:1px solid #eeeeea;padding:12px 10px 12px 18px}
+body .make-chat-head strong{font-size:15px;font-weight:700;color:#111}
+body .make-chat-status{font-size:12px;color:#6b6b6b}
+body .make-chat-human{font-size:13px;font-weight:600;color:var(--accent)}
+body .make-chat-close{color:#555}
+body .make-chat-close:hover{background:var(--surface);color:#111}
+body .make-chat-lead{padding:18px;gap:12px}
+body .make-chat-lead-desc{font-size:14px;line-height:1.55;color:#444}
+body .make-chat-lead-fields{gap:8px}
+body .make-chat-lead-row{border:1px solid #d9d9d4;border-radius:12px;background:#fff;padding:0 14px}
+body .make-chat-lead-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+body .make-chat-lead-row input{height:46px;color:#111;font:400 16px/1.4 "Pretendard Variable",Pretendard,sans-serif}
+body .make-chat-lead-row input::placeholder{color:#a3a39e;font-size:15px}
+body .make-chat-lead-submit{height:48px;border-radius:999px;background:var(--accent);font:700 15px/1 "Pretendard Variable",Pretendard,sans-serif}
+body .make-chat-lead-submit:hover{background:var(--accent-deep)}
+body .make-chat-lead-error{font-size:13px;color:var(--accent)}
+body .make-chat-message{font-size:14px;line-height:1.6}
+body .make-chat-message.assistant{background:#f3f3f1;color:#111}
+body .make-chat-message.user{background:#111;color:#fff}
+body .make-chat-message.notice{color:#777;font-size:12px}
+body .make-chat-form{background:#fafaf8!important;border-top:1px solid #eeeeea!important}
+body .make-chat-input-row{border:1px solid #d9d9d4;border-radius:14px;background:#fff}
+body .make-chat-input-row:focus-within{border-color:var(--accent)}
+body .make-chat-form textarea{color:#111}
+body .make-chat-form textarea::placeholder{color:#a3a39e;font-size:15px}
+body .make-chat-send{background:var(--accent);border-radius:999px}
+body .make-chat-consent{color:#555;font-size:12px}
+body .make-chat-consent input{accent-color:var(--accent)}
+body .make-chat-privacy>a{color:#555;font-size:12px}
+body .make-chat-hint{color:#888;font-size:11px}
+body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-chat input:focus-visible{outline-color:var(--accent)}
+
+@media (max-width:900px){
+  .hero-body h1{line-height:1.18}
+  .form{gap:18px}
+  footer.foot{gap:36px;padding:48px var(--m) 28px}
+  .foot .big{font-size:1.75rem}
+  .foot .notes{gap:14px}
+  body .make-chat-panel{height:min(420px,calc(var(--chat-visible-height,100dvh) - 24px))}
+}
