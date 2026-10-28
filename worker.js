@@ -208,9 +208,75 @@ async function chat(request, env, url) {
   return json({ error: 'AI 상담 연결을 확인 중입니다. 무료 진단 신청을 이용해 주세요.' }, 503);
 }
 
+const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+
+async function lead(request, env, url) {
+  if (!env.LEADS) return json({ error: '접수 저장소를 준비 중입니다. 전화로 문의해 주세요.' }, 503);
+  if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청입니다.' }, 403);
+  const raw = await readSmallBody(request);
+  if (raw === null) return json({ error: '문의 내용이 너무 깁니다.' }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ error: '요청 형식을 확인해 주세요.' }, 400); }
+  if (body?.website) return json({ ok: true }); // 봇용 숨김 칸
+  const phone = clip(body?.phone, 30);
+  if (!/^[0-9+\-\s()]{9,20}$/.test(phone) || phone.replace(/\D/g, '').length < 9) {
+    return json({ error: '전화번호를 정확히 입력해 주세요.' }, 400);
+  }
+  const email = clip(body?.email, 100);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: '이메일 형식을 확인해 주세요.' }, 400);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.CHAT_RATE_LIMITER) {
+    const { success } = await env.CHAT_RATE_LIMITER.limit({ key: `lead:${ip}` });
+    if (!success) return json({ error: '잠시 후 다시 시도해 주세요.' }, 429);
+  }
+  await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
+    .bind(clip(body?.name, 50), phone, email, clip(body?.message, 1000), clip(body?.page, 200)).run();
+  return json({ ok: true });
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+async function adminToken(env) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`bizhelp-db:${env.ADMIN_PASSWORD}`));
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function adminPage(title, inner, status = 200) {
+  return new Response(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title>
+<style>body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;background:#f6f6f4;color:#111}main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{font-size:22px;margin:0 0 16px}form.login{max-width:320px;margin:15vh auto;background:#fff;padding:28px;border-radius:16px;display:grid;gap:12px}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #ccc}button{background:#b11226;color:#fff;border:0;cursor:pointer}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bar a{color:#b11226}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;font-size:15px}th{background:#111;color:#fff;font-weight:600;white-space:nowrap}td.msg{white-space:pre-wrap;max-width:380px}td.n{white-space:nowrap;color:#666}.wrap{overflow-x:auto}.err{color:#b11226}</style></head><body>${inner}</body></html>`,
+    { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY' } });
+}
+
+const loginForm = err => adminPage('접수 현황 로그인', `<form class="login" method="post" action="/login"><h1>접수 현황</h1>${err ? '<p class="err">비밀번호가 맞지 않습니다.</p>' : ''}<input type="password" name="password" placeholder="비밀번호" autofocus required><button>들어가기</button></form>`, err ? 401 : 200);
+
+async function admin(request, env, url) {
+  if (!env.ADMIN_PASSWORD || !env.LEADS) return adminPage('준비 중', '<main><p>관리 설정을 준비 중입니다.</p></main>', 503);
+  const token = await adminToken(env);
+  if (url.pathname === '/login' && request.method === 'POST') {
+    const form = await request.formData();
+    if (form.get('password') !== env.ADMIN_PASSWORD) return loginForm(true);
+    return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': `dbs=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000` } });
+  }
+  if (url.pathname === '/logout') {
+    return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': 'dbs=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0' } });
+  }
+  const cookie = request.headers.get('cookie') || '';
+  if (!cookie.split(/;\s*/).includes(`dbs=${token}`)) return loginForm(false);
+  // shortcut: 최근 1000건만 표시, 더 쌓이면 페이지 나누기 추가
+  const { results } = await env.LEADS.prepare('SELECT * FROM leads ORDER BY id DESC LIMIT 1000').all();
+  const rows = results.map(r => `<tr><td class="n">${r.id}</td><td class="n">${esc(new Date(r.created_at.replace(' ', 'T') + 'Z').toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }))}</td><td>${esc(r.name)}</td><td class="n"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></td><td>${esc(r.email)}</td><td class="msg">${esc(r.message)}</td><td class="n">${esc(r.page)}</td></tr>`).join('');
+  return adminPage('상담 접수 현황', `<main><div class="bar"><h1>상담 접수 현황 · ${results.length}건</h1><a href="/logout">로그아웃</a></div><div class="wrap"><table><thead><tr><th>번호</th><th>접수 시각</th><th>고객명</th><th>전화번호</th><th>이메일</th><th>문의 내용</th><th>접수 페이지</th></tr></thead><tbody>${rows || '<tr><td colspan="7">아직 접수된 상담이 없습니다.</td></tr>'}</tbody></table></div></main>`);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'db.bizhelp.kr') return admin(request, env, url);
+    if (url.pathname === '/api/lead') {
+      return request.method === 'POST'
+        ? lead(request, env, url)
+        : json({ error: '허용되지 않은 요청입니다.' }, 405);
+    }
     if (url.hostname === 'make.bizhelp.kr') {
       url.hostname = 'on.bizhelp.kr';
       return Response.redirect(url, 308);

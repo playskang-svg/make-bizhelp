@@ -108,3 +108,33 @@ test('provider errors do not expose details to visitors', async () => {
     upstream.mock.restore();
   }
 });
+
+test('lead form stores valid requests and rejects bad ones; admin needs the password', async () => {
+  const rows = [];
+  const LEADS = {
+    prepare: sql => ({
+      bind: (...args) => ({ run: async () => { rows.push(args); } }),
+      all: async () => ({ results: rows.map((r, i) => ({ id: i + 1, created_at: '2026-10-28 01:00:00', name: r[0], phone: r[1], email: r[2], message: r[3], page: r[4] })) }),
+    }),
+  };
+  const env = { ...environment(), LEADS, ADMIN_PASSWORD: 'pw-test' };
+  const lead = (body, h = {}) => worker.fetch(new Request(`${origin}/api/lead`, { method: 'POST', headers: { origin, 'content-type': 'application/json', ...h }, body: JSON.stringify(body) }), env);
+  assert.equal((await lead({ name: '홍길동', phone: '010-1234-5678', email: '', message: '<b>상담</b>', page: '/blog/' })).status, 200);
+  assert.equal((await lead({ phone: '12' })).status, 400);
+  assert.equal((await lead({ phone: '010-1234-5678', email: 'bad' })).status, 400);
+  assert.equal((await lead({ phone: '010-1234-5678' }, { origin: 'https://evil.example' })).status, 403);
+  assert.equal((await lead({ phone: '010-1234-5678', website: 'spam' })).status, 200);
+  assert.equal(rows.length, 1);
+
+  const db = (path, init = {}) => worker.fetch(new Request(`https://db.bizhelp.kr${path}`, init), env);
+  assert.doesNotMatch(await (await db('/')).text(), /010-1234-5678/);
+  const bad = new FormData(); bad.set('password', 'nope');
+  assert.equal((await db('/login', { method: 'POST', body: bad })).status, 401);
+  const good = new FormData(); good.set('password', 'pw-test');
+  const login = await db('/login', { method: 'POST', body: good });
+  assert.equal(login.status, 303);
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const list = await (await db('/', { headers: { cookie } })).text();
+  assert.match(list, /010-1234-5678/);
+  assert.match(list, /&lt;b&gt;상담/);
+});

@@ -13,9 +13,15 @@
     "namespace_id": "2026102501",
     "simple": { "limit": 12, "period": 60 }
   }],
+  "d1_databases": [{
+    "binding": "LEADS",
+    "database_name": "bizhelp-leads",
+    "database_id": "ed492444-3620-4ba1-bbb0-53e86402b5d4"
+  }],
   "routes": [
     { "pattern": "on.bizhelp.kr", "custom_domain": true },
-    { "pattern": "make.bizhelp.kr", "custom_domain": true }
+    { "pattern": "make.bizhelp.kr", "custom_domain": true },
+    { "pattern": "db.bizhelp.kr", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",
