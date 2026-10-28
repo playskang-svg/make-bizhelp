@@ -21,6 +21,7 @@
 .tag-0{background:#fdecee;color:#9b1022}
 .tag-1{background:#e8f4f2;color:#0f6b62}
 .tag-2{background:#eef0fb;color:#3c3f9a}
+.tag-3{background:#fff4e0;color:#8a5200}
 
 /* 공유 */
 .share{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:18px 0}

@@ -18,8 +18,9 @@ const SERVICES = {
   sites: ['검색 노출 사이트', '/?service=general#apply'],
   training: ['자동화 교육', '/?service=general#apply'],
   maintenance: ['월 유지관리', '/?service=maintenance#apply'],
+  ai: ['AI 활용 정보', '/?service=general#apply'],
 };
-const CATS = ['사례', '노하우', '효과'];
+const CATS = ['사례', '노하우', '효과', 'AI정보'];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -155,7 +156,7 @@ function postPage(p, related) {
       <div class="bars"><div class="b" style="--w:${(b.before / max * 100).toFixed(1)}%"><em>${b.before}${esc(b.unit || '')}</em></div><div class="a" style="--w:${(b.after / max * 100).toFixed(1)}%"><em>${b.after}${esc(b.unit || '')}</em></div></div></div>`).join('\n    ')}
   </section>` : ''}
 
-  <h2>${p.cat === '노하우' ? '바로 써먹는 노하우' : '놓치기 쉬운 포인트'}</h2>
+  <h2>${p.cat === '노하우' ? '바로 써먹는 노하우' : p.cat === 'AI정보' ? '바로 따라 하는 방법' : '놓치기 쉬운 포인트'}</h2>
   <ul class="ig-tips">
     ${p.tips.map(t => `<li>${esc(t)}</li>`).join('\n    ')}
   </ul>
