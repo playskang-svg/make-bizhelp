@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://on.bizhelp.kr/img/og-business.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/site.css?v=20261028n">
+<link rel="stylesheet" href="/site.css?v=20261028q">
 <link rel="stylesheet" href="/chat-widget.css?v=20261025b">
 <link rel="canonical" href="https://on.bizhelp.kr/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -51,56 +51,39 @@
 
 <main>
 
-<section class="hero" aria-labelledby="h1">
+<section class="hero hero-v" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="/img/hero-loop-poster.webp"><source src="/img/hero-loop.mp4" type="video/mp4"></video>
+  </div>
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>24시간 자동 상담 시스템 · 업무자동화 구축</p>
+      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>24시간 자동 상담 · 업무자동화 구축</p>
       <h1 id="h1"><span class="line"><span>작은 회사의 업무를</span></span><span class="line"><span>시스템으로 자동화합니다</span></span></h1>
-      <p class="hero-what">웹사이트 24시간 자동 상담 시스템 설치 · 물류·설치수리·영업 업무자동화 구축 · 직접 만들기 교육</p>
-      <ul class="hero-who" aria-label="누구의 어떤 일을 돕나">
-        <li><a href="#svc-chatbot"><b>매장·설치·학원 사장님</b><span>퇴근 후·휴일 문의에 시스템이 대신 답하고 연락처를 받아 둡니다</span></a></li>
-        <li><a href="#svc-logistics"><b>물류·운송 담당자</b><span>카톡·엑셀로 흩어진 요청을 전표로 모으고 배차 초안을 만듭니다</span></a></li>
-        <li><a href="#svc-sales"><b>영업·고객관리 팀</b><span>문의를 분류해 기록하고 후속 연락할 때를 알려 줍니다</span></a></li>
+      <ul class="hooks">
+        <li style="--d:.5s"><b>밤 11시</b>에 온 문의, 아침엔 이미 <em>접수 끝</em></li>
+        <li style="--d:.75s">전표·배차는 <em>초안이 먼저</em>, 사람은 승인만</li>
+        <li style="--d:1s">놓친 연락 없이 <em>제시간에 퇴근</em></li>
       </ul>
       <div class="hero-actions">
         <a class="btn" href="#apply">무료 자동화 진단 신청</a>
-        <a class="btn ghost" href="#services">서비스 둘러보기</a>
+        <a class="btn ghost" href="#case">도입 전/후 보기</a>
       </div>
     </div>
-    <div class="hero-visual">
-    <span class="float-chip c1" aria-hidden="true"><b>0분</b>밤 문의 응답 대기</span>
-    <span class="float-chip c2" aria-hidden="true"><b>37건</b>오늘 자동 처리</span>
-    <div class="ai-screen" role="img" aria-label="업무 자동 처리 화면 예시: 웹 상담, 카카오톡 운송 요청, 엑셀 전표, 부재중 전화가 들어오면 시스템이 분류하고 상담 접수, 배차 초안, 전표 정리, 콜백 알림으로 처리한다">
-      <div class="as-bar"><i></i><i></i><i></i><span>비즈헬프 On · 업무 자동 처리</span><em>실시간</em></div>
-      <div class="as-body">
-        <div class="as-col as-in">
-          <p class="as-h">들어온 일</p>
-          <div class="as-item" style="--d:0s"><span class="src web">웹 상담</span><b>내일 에어컨 설치 가능할까요?</b><small>밤 11:42</small></div>
-          <div class="as-item" style="--d:1.5s"><span class="src kakao">카카오톡</span><b>파렛트 6개, 내일 오전 상차 부탁드려요</b><small>밤 11:58</small></div>
-          <div class="as-item" style="--d:3s"><span class="src xls">엑셀</span><b>운송전표_1028.xlsx · 12건</b><small>새벽 6:10</small></div>
-          <div class="as-item" style="--d:4.5s"><span class="src call">전화</span><b>부재중 · 견적 문의 콜백 요청</b><small>오전 7:35</small></div>
-        </div>
-        <div class="as-col as-ai">
-          <p class="as-h">자동 처리</p>
-          <ol class="as-steps">
-            <li style="--d:.4s">내용 읽기</li>
-            <li style="--d:1.2s">유형 분류</li>
-            <li style="--d:2s">정보 추출</li>
-            <li style="--d:2.8s">초안 작성</li>
-          </ol>
-          <div class="as-core" aria-hidden="true"><span></span>자동</div>
-        </div>
-        <div class="as-col as-out">
-          <p class="as-h">처리 결과</p>
-          <div class="as-res" style="--d:.9s"><i class="ok"></i><b>상담 접수 · 연락처 저장</b><small>담당자 아침 확인</small></div>
-          <div class="as-res" style="--d:2.4s"><i class="ok"></i><b>배차 초안 1건 생성</b><small>승인 대기</small></div>
-          <div class="as-res" style="--d:3.9s"><i class="warn"></i><b>전표 12건 정리 · 중복 1건</b><small>사람 확인 필요</small></div>
-          <div class="as-res" style="--d:5.4s"><i class="ok"></i><b>콜백 알림 전송</b><small>오전 9시 예약</small></div>
-        </div>
+    <aside class="hero-panel" aria-label="서비스 도입 전후 요약">
+      <p class="hp-h">사람 손이 가는 일, 도입 전 → 후<small>예시 흐름</small></p>
+      <div class="hp-rows">
+        <div class="hp-row"><p class="hp-k">밤·휴일 문의 응답</p><div class="hp-bar b" style="--w:92%"><i></i><span>다음 날 아침에 답장</span></div><div class="hp-bar a" style="--w:12%"><i></i><span>바로 접수·안내</span></div></div>
+        <div class="hp-row"><p class="hp-k">전표·배차 정리</p><div class="hp-bar b" style="--w:88%"><i></i><span>매일 손으로 정리</span></div><div class="hp-bar a" style="--w:20%"><i></i><span>초안 확인 후 승인</span></div></div>
+        <div class="hp-row"><p class="hp-k">후속 연락 챙기기</p><div class="hp-bar b" style="--w:80%"><i></i><span>담당자 기억에 의존</span></div><div class="hp-bar a" style="--w:15%"><i></i><span>알림대로 연락</span></div></div>
       </div>
-      <div class="as-foot"><span>오늘 자동 처리 <b>37건</b></span><span>사람 확인 필요 <b class="w">2건</b></span></div>
-    </div>
-    </div>
+      <div class="hp-legend"><span class="b">도입 전</span><span class="a">서비스 도입 후</span></div>
+      <div class="hp-stats">
+        <p><b><span data-count="24">24</span>시간</b>상담 접수</p>
+        <p><b><span data-count="151">151</span>개</b>자동 생성 페이지</p>
+        <p><b><span data-count="37">37</span>곳</b>선택 가능 지역</p>
+      </div>
+      <p class="hp-note">페이지·지역 수: 수리위키 사이트빌더 운영 기준</p>
+    </aside>
   </div>
 </section>
 
@@ -517,6 +500,24 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 }); document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); }); }
   else document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+
+  // 히어로: 비교 막대가 차오르고 숫자가 0부터 올라간다
+  var hp = document.querySelector('.hero-panel');
+  if (hp) {
+    var nums = hp.querySelectorAll('[data-count]');
+    if (reduce) hp.classList.add('go');
+    else {
+      nums.forEach(function(n){ n.textContent = '0'; });
+      setTimeout(function(){
+        hp.classList.add('go');
+        nums.forEach(function(n){
+          var end = +n.getAttribute('data-count'), t0 = null;
+          function step(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+          requestAnimationFrame(step);
+        });
+      }, 700);
+    }
+  }
 
   // 사례 전/후 영상: 움직임 줄이기 설정이면 자동재생하지 않는다. 영상을 누르면 멈춤/재생
   document.querySelectorAll('.clip video').forEach(function(film){
