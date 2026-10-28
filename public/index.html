@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://on.bizhelp.kr/img/og-hook-v3.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/site.css?v=20261028z">
+<link rel="stylesheet" href="/site.css?v=20261029a">
 <link rel="stylesheet" href="/chat-widget.css?v=20261025b">
 <link rel="canonical" href="https://on.bizhelp.kr/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -598,6 +598,39 @@
   // 오른쪽 열보다 길어져 새 빈칸을 만들면 빼 둔다
   // shortcut: 로드 시 한 번만 판단, 창 크기를 바꿔도 다시 계산하지 않음
   addEventListener('load', function(){ document.querySelectorAll('.flowviz').forEach(function(d){ var det = d.closest('.svc-body').querySelector('.svc-detail'); if (d.offsetHeight && d.getBoundingClientRect().bottom > det.getBoundingClientRect().bottom + 8) d.remove(); }); });
+})();
+</script>
+<script>
+// 모바일: 짧은 문구가 두 줄로 접히면 글자를 조금씩 줄여 한 줄에 맞춘다 (기기 폭마다 다시 계산)
+(function(){
+  var mq = matchMedia('(max-width: 640px)');
+  var T = [
+    ['.hero-copy h1 .line > span', .66],
+    ['.seek a, .btn, .pbtn, .hero-eyebrow, .seek-q, .tag, .voice-who, .voice-k, .fit3 .who-s, .tlink, .promo-t, .cases button b, .ba-change, .chip', .78],
+    ['h2', .74]
+  ];
+  function lines(el){
+    var r = document.createRange(); r.selectNodeContents(el);
+    var lh = parseFloat(getComputedStyle(el).fontSize) * .6, tops = {};
+    [].forEach.call(r.getClientRects(), function(x){ if (x.width > 1) tops[Math.round(x.top / lh)] = 1; });
+    return Object.keys(tops).length;
+  }
+  function fitOneLine(){
+    T.forEach(function(t){
+      document.querySelectorAll(t[0]).forEach(function(el){
+        el.style.fontSize = '';
+        if (!mq.matches || !el.offsetParent || el.querySelector('br') || el.textContent.trim().length > 30) return;
+        var fs = parseFloat(getComputedStyle(el).fontSize), min = fs * t[1];
+        while (lines(el) > 1 && fs > min) { fs -= .5; el.style.fontSize = fs + 'px'; }
+        if (lines(el) > 1) el.style.fontSize = ''; // 줄여도 안 맞으면 원래 크기로 두고 줄바꿈 허용
+      });
+    });
+  }
+  var timer;
+  function run(){ clearTimeout(timer); timer = setTimeout(fitOneLine, 120); }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitOneLine);
+  addEventListener('resize', run);
+  addEventListener('orientationchange', run);
 })();
 </script>
 </body>

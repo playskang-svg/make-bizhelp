@@ -1060,3 +1060,12 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
 body:has(.promo) [id]{scroll-margin-top:calc(88px + var(--promo-h))}
 @media (max-width:640px){:root{--promo-h:32px}.promo{font-size:.8125rem;padding:0 10px}}
 @media (max-width:359px){.promo{font-size:.75rem}}
+/* 모바일 줄바꿈 다듬기 */
+h1,h2,h3,.fit3 h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+.any-pc b{white-space:nowrap}
+@media (max-width:640px){
+  .seek a{flex:0 1 auto;white-space:nowrap;padding:8px 14px;font-size:.875rem}
+  .btn,.pbtn,.tag,.seek-q,.hero-eyebrow{white-space:normal}
+}
+@media (max-width:640px){#fit-h{max-width:none}}
