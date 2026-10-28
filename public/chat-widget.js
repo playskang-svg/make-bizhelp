@@ -15,7 +15,7 @@
 
       <!-- 리드 입력 단계 (성함/연락처/이메일) -->
       <form class="make-chat-lead" id="make-chat-lead-form">
-        <p class="make-chat-lead-desc">성함과 연락처를 남겨주시면 귀사에 맞춘 자동 상담이 바로 시작됩니다.</p>
+        <p class="make-chat-lead-desc">기본 정보를 입력하시면 저희 AI 직원과 바로 상담하실 수 있습니다.</p>
         <div class="make-chat-lead-fields">
           <div class="make-chat-lead-row"><input type="text" id="make-chat-lead-name" placeholder="성함 / 담당자명" maxlength="30" required autocomplete="name"></div>
           <div class="make-chat-lead-row"><input type="tel" id="make-chat-lead-phone" placeholder="연락처 (예: 010-1234-5678)" maxlength="20" required autocomplete="tel"></div>
