@@ -1,0 +1,673 @@
+- generic [active] [ref=f1e1]:
+  - link "선착순 홈페이지·소개·랜딩페이지 무료제작!" [ref=f1e2] [cursor=pointer]:
+    - /url: /?service=landing#apply
+    - generic [ref=f1e3]: 선착순
+    - generic [ref=f1e4]: 홈페이지·소개·랜딩페이지 무료제작!
+    - generic [aria-hidden] [ref=f1e5]: 신청하기 →
+  - banner [ref=f1e6]:
+    - link "On비즈헬프 홈" [ref=f1e7] [cursor=pointer]:
+      - /url: /
+      - text: On비즈헬프
+    - navigation "메인 메뉴" [ref=f1e8]:
+      - link "누구에게 맞나" [ref=f1e9] [cursor=pointer]:
+        - /url: "#fit"
+      - link "적용 사례" [ref=f1e10] [cursor=pointer]:
+        - /url: "#case"
+      - link "서비스" [ref=f1e11] [cursor=pointer]:
+        - /url: "#services"
+      - link "진행 과정" [ref=f1e12] [cursor=pointer]:
+        - /url: "#process"
+      - link "자동화 상세" [ref=f1e13] [cursor=pointer]:
+        - /url: /automation
+      - link "블로그" [ref=f1e14] [cursor=pointer]:
+        - /url: /blog/
+    - link "지금 상담신청" [ref=f1e15] [cursor=pointer]:
+      - /url: "#apply"
+  - main [ref=f1e16]:
+    - region [ref=f1e17]:
+      - generic [ref=f1e20]:
+        - generic [ref=f1e21]:
+          - paragraph [ref=f1e22]: 사장님이 찾던 바로 그 자동화
+          - heading "자동화로 새는 시간과 돈, 확 줄여 보세요" [level=1] [ref=f1e24]:
+            - generic [ref=f1e25]: 자동화로 새는 시간과 돈,
+            - generic [ref=f1e27]: 확 줄여 보세요
+          - paragraph [ref=f1e29]: 엑셀·ERP·쇼핑몰 관리자·메신저까지, PC로 하는 업무라면 무엇이든업무 매뉴얼만 있으면 자동화합니다.
+          - navigation "고민으로 서비스 찾기" [ref=f1e30]:
+            - paragraph [ref=f1e31]: 어떤 고민으로 오셨나요?
+            - link "밤에 온 문의를 놓쳐요" [ref=f1e32] [cursor=pointer]:
+              - /url: "#svc-chatbot"
+            - link "전표·배차를 손으로 해요" [ref=f1e33] [cursor=pointer]:
+              - /url: "#svc-logistics"
+            - link "현장 가면 전화를 못 받아요" [ref=f1e34] [cursor=pointer]:
+              - /url: "#svc-field"
+            - link "후속 연락이 자꾸 빠져요" [ref=f1e35] [cursor=pointer]:
+              - /url: "#svc-sales"
+            - link "견적서를 매번 새로 써요" [ref=f1e36] [cursor=pointer]:
+              - /url: "#svc-docs"
+            - link "검색에 우리 가게가 안 나와요" [ref=f1e37] [cursor=pointer]:
+              - /url: "#svc-sites"
+            - link "그 밖의 PC 반복 업무도요" [ref=f1e38] [cursor=pointer]:
+              - /url: "#apply"
+          - generic [ref=f1e39]:
+            - link "지금 상담신청" [ref=f1e40] [cursor=pointer]:
+              - /url: "#apply"
+            - link "도입 전/후 보기" [ref=f1e41] [cursor=pointer]:
+              - /url: "#case"
+        - complementary "On비즈헬프가 대신하는 일" [ref=f1e42]:
+          - paragraph [ref=f1e43]: 사람 대신 시스템이 하는 일
+          - generic [ref=f1e44]:
+            - link "반복작업 자동화 전표·엑셀 취합, 배차 초안, 정산 자료까지 자동 처리" [ref=f1e45] [cursor=pointer]:
+              - /url: "#svc-logistics"
+              - generic [ref=f1e47]:
+                - generic [ref=f1e48]: 반복작업 자동화
+                - generic [ref=f1e49]: 전표·엑셀 취합, 배차 초안, 정산 자료까지
+              - emphasis [ref=f1e50]: 자동 처리
+            - link "실시간 대시보드 문의·주문·처리 현황을 매장별로 한눈에 한 화면" [ref=f1e51] [cursor=pointer]:
+              - /url: "#h-care"
+              - generic [ref=f1e53]:
+                - generic [ref=f1e54]: 실시간 대시보드
+                - generic [ref=f1e55]: 문의·주문·처리 현황을 매장별로 한눈에
+              - emphasis [ref=f1e56]: 한 화면
+            - link "AI 직원 파견 밤·휴일 문의도 바로 응대, 담당자에게 연결 0시간" [ref=f1e57] [cursor=pointer]:
+              - /url: "#svc-chatbot"
+              - generic [ref=f1e59]:
+                - generic [ref=f1e60]: AI 직원 파견
+                - generic [ref=f1e61]: 밤·휴일 문의도 바로 응대, 담당자에게 연결
+              - emphasis [ref=f1e62]: 0시간
+          - paragraph [ref=f1e63]: 필요한 것부터 하나씩 붙입니다
+    - region [ref=f1e64]:
+      - heading "혹시 이런 말, 자주 하시나요?" [level=2] [ref=f1e65]
+      - paragraph [ref=f1e66]: 가장 공감 가는 한 칸만 읽으면, 어디부터 시작할지 보입니다.
+      - generic [ref=f1e67]:
+        - article [ref=f1e68]:
+          - heading "“밤에 온 문의, 아침에 보면 이미 다른 데 갔어요”" [level=3] [ref=f1e69]
+          - paragraph [ref=f1e70]:
+            - generic [ref=f1e71]: 매장·설치·학원 같은 서비스업
+            - text: 고객은 답이 먼저 오는 곳으로 갑니다.
+          - paragraph [ref=f1e72]:
+            - generic [ref=f1e73]: 먼저 붙이는 것
+            - text: 웹사이트 24시간 자동 상담 시스템
+          - link "딱 제 얘기예요 →" [ref=f1e74] [cursor=pointer]:
+            - /url: "#svc-chatbot"
+        - article [ref=f1e75]:
+          - heading "“전표 정리하다 보면 퇴근이 밤 10시예요”" [level=3] [ref=f1e76]
+          - paragraph [ref=f1e77]:
+            - generic [ref=f1e78]: 물류·운송·B2B 거래처
+            - text: 엑셀 취합과 배차표에 매일 몇 시간이 들어갑니다.
+          - paragraph [ref=f1e79]:
+            - generic [ref=f1e80]: 먼저 붙이는 것
+            - text: 전표 정리와 자동 화물배차 초안
+          - link "딱 제 얘기예요 →" [ref=f1e81] [cursor=pointer]:
+            - /url: "#svc-logistics"
+        - article [ref=f1e82]:
+          - heading "“그 고객, 누가 언제 연락했더라?”" [level=3] [ref=f1e83]
+          - paragraph [ref=f1e84]:
+            - generic [ref=f1e85]: 영업·고객관리 조직
+            - text: 상담 이력과 후속 연락이 담당자 기억에만 남아 있습니다.
+          - paragraph [ref=f1e86]:
+            - generic [ref=f1e87]: 먼저 붙이는 것
+            - text: 문의 분류, 상담 이력, 후속 연락 알림
+          - link "딱 제 얘기예요 →" [ref=f1e88] [cursor=pointer]:
+            - /url: "#svc-sales"
+    - region [ref=f1e89]:
+      - generic [ref=f1e90]:
+        - generic [ref=f1e91]:
+          - heading "밤의 전표 더미가, 아침의 승인 한 번으로" [level=2] [ref=f1e92]
+          - paragraph [ref=f1e93]: 같은 책상, 같은 사람입니다. 바뀐 것은 밤에 사람이 하던 일을 아침에 시스템이 끝내 놓는다는 것뿐입니다.
+        - group "같은 사람의 서비스 도입 전과 후, 그리고 퇴근 후 저녁" [ref=f1e94]:
+          - figure [ref=f1e95]:
+            - generic [ref=f1e96]:
+              - generic "밤늦게 사무실에서 쌓인 전표와 문의를 손으로 정리하며 지친 사장" [ref=f1e97] [cursor=pointer]
+              - generic [ref=f1e98]: 도입 전
+              - generic:
+                - generic: 밤 11시, 전표와 문의를 손으로 정리
+                - text: 퇴근 시간이 지나도 책상을 떠나지 못합니다.
+          - generic [aria-hidden] [ref=f1e99]: 서비스 도입 →
+          - figure [ref=f1e100]:
+            - generic [ref=f1e101]:
+              - generic "같은 사장이 다음 날 아침 시스템이 정리해 둔 배차표와 상담 기록을 노트북으로 확인하는 장면" [ref=f1e102] [cursor=pointer]
+              - generic [ref=f1e103]: 서비스 도입 후
+              - generic:
+                - generic: 아침 9시, 정리된 배차표를 확인하고 승인
+                - text: 밤사이 시스템이 문의 접수와 전표 정리를 끝내 둡니다.
+          - generic [aria-hidden] [ref=f1e104]: 퇴근 후 →
+          - figure [ref=f1e105]:
+            - generic [ref=f1e106]:
+              - generic "같은 사장이 저녁에 집 거실에서 가족과 함께 휴대폰을 보며 웃는 장면" [ref=f1e107] [cursor=pointer]
+              - generic [ref=f1e108]: 저녁 7시
+              - generic:
+                - generic: 저녁 7시, 가족과 보내는 시간
+                - text: 문의는 시스템이 받고, 휴대폰에는 처리 완료 알림만 옵니다.
+        - generic [ref=f1e109]:
+          - generic [ref=f1e110]:
+            - generic [ref=f1e111]:
+              - heading "기존 방식" [level=3] [ref=f1e112]
+              - list [ref=f1e113]:
+                - listitem [ref=f1e114]:
+                  - generic [ref=f1e115]: 문의 응대
+                  - text: 퇴근 후 온 문의에 다음 날 아침에야 답합니다.
+                - listitem [ref=f1e116]:
+                  - generic [ref=f1e117]: 전표 정리
+                  - text: 카톡·전화·엑셀로 온 요청을 밤에 손으로 옮겨 적습니다.
+                - listitem [ref=f1e118]:
+                  - generic [ref=f1e119]: 배차
+                  - text: 차량·기사·지역을 머릿속으로 맞춰 매번 새로 짭니다.
+                - listitem [ref=f1e120]:
+                  - generic [ref=f1e121]: 정산
+                  - text: 틀린 전표 하나가 거래처 정산 오류로 번집니다.
+            - generic [ref=f1e122]:
+              - heading "자동화 후" [level=3] [ref=f1e123]
+              - list [ref=f1e124]:
+                - listitem [ref=f1e125]:
+                  - generic [ref=f1e126]: 문의 응대
+                  - text: 밤에도 자동 상담이 바로 안내하고, 아침엔 연락처만 남습니다.
+                - listitem [ref=f1e127]:
+                  - generic [ref=f1e128]: 전표 정리
+                  - text: 흩어진 요청이 한 전표로 모이고, 누락·중복이 표시됩니다.
+                - listitem [ref=f1e129]:
+                  - generic [ref=f1e130]: 배차
+                  - text: 배차 초안이 먼저 나와 있고, 예외만 보고 승인합니다.
+                - listitem [ref=f1e131]:
+                  - generic [ref=f1e132]: 정산
+                  - text: 실행 기록이 남아 정산 대조 자료가 저절로 생깁니다.
+          - generic [ref=f1e133]:
+            - link "지금 상담신청" [ref=f1e134] [cursor=pointer]:
+              - /url: /?service=logistics#apply
+            - link "서비스별로 보기" [ref=f1e135] [cursor=pointer]:
+              - /url: "#services"
+    - region [ref=f1e136]:
+      - generic [ref=f1e137]:
+        - generic [ref=f1e138]:
+          - paragraph [ref=f1e139]: 자동화 후, 이런 말이 나오게 만듭니다
+          - heading "인건비 vs 자동화 비용, 뭐가 비쌀까?" [level=2] [ref=f1e140]
+        - figure "— 물류회사 사장님" [ref=f1e141]:
+          - paragraph [aria-hidden] [ref=f1e143]: 자막
+          - blockquote [ref=f1e145]:
+            - paragraph [aria-hidden] [ref=f1e146]
+            - list [ref=f1e148]:
+              - listitem [ref=f1e149]: “이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!” 물류회사 사장님
+              - listitem [ref=f1e150]: “요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?” 도소매 유통 사장님
+              - listitem [ref=f1e151]: “단순 작업을 이렇게 맡기니까, 직원들 야근이 확 줄었네!” 휴대폰 매장 사장님
+              - listitem [ref=f1e152]: “직원 안 늘렸는데, 주문이 늘어도 끄떡없네.” 쇼핑몰 사장님
+              - listitem [ref=f1e153]: “퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.” 학원 원장님
+          - generic [aria-hidden] [ref=f1e154]: — 물류회사 사장님
+        - generic "직원 고용 비용과 AI 직원 비용 비교" [ref=f1e155]:
+          - generic [ref=f1e156]:
+            - paragraph [ref=f1e157]: 직원 고용 시
+            - list [ref=f1e158]:
+              - listitem [ref=f1e159]: − 인건비
+              - listitem [ref=f1e160]: − 복리후생비·경조사비·휴가비
+              - listitem [ref=f1e161]: − 컴퓨터와 각종 비품비
+              - listitem [ref=f1e162]: − 퇴직금
+              - listitem [ref=f1e163]: − 4대보험료
+          - paragraph [aria-hidden] [ref=f1e164]: VS
+          - generic [ref=f1e165]:
+            - paragraph [ref=f1e166]: AI 직원
+            - list [ref=f1e167]:
+              - listitem [ref=f1e168]:
+                - text: 온비즈헬프 사용료
+                - generic [ref=f1e169]: 최저가
+    - generic [ref=f1e170]:
+      - region [ref=f1e171]:
+        - generic [ref=f1e172]:
+          - figure "대표 서비스 이걸 찾고 계셨다면 · 홈페이지 24시간 상담 챗봇 24시간 자동 상담 시스템 고객은 퇴근 후에 검색하고, 그 자리에서 묻습니다." [ref=f1e173]:
+            - generic [ref=f1e174]:
+              - generic [ref=f1e175]:
+                - 'img "도입 전: 늦은 밤 쌓인 문의 알림에 지친 사장님" [ref=f1e176]'
+                - generic [ref=f1e177]: 도입 전
+              - generic [ref=f1e178]:
+                - 'img "도입 후: 다음 날 아침, 밤사이 답변이 끝난 문의 목록을 확인" [ref=f1e179]'
+                - generic [ref=f1e180]: 도입 후
+              - generic [ref=f1e181]: 바꾼 것 · 자동 상담 시스템 설치
+            - generic [ref=f1e182]:
+              - generic [ref=f1e183]: 대표 서비스
+              - generic [ref=f1e184]: 이걸 찾고 계셨다면 · 홈페이지 24시간 상담 챗봇
+              - heading "24시간 자동 상담 시스템" [level=2] [ref=f1e185]
+              - paragraph [ref=f1e186]: 고객은 퇴근 후에 검색하고, 그 자리에서 묻습니다.
+          - generic [ref=f1e187]:
+            - paragraph [ref=f1e189]: 이런 분께. 홈페이지나 랜딩페이지는 있는데, 영업시간 밖에 들어온 문의에 아무도 답하지 못하는 매장·설치업체·학원·병원·교육 서비스.
+            - generic [ref=f1e190]:
+              - paragraph [ref=f1e191]: 작은 회사도, 자영업도 가능합니다.우리 업장만의 업무 프로그램을 만듭니다.
+              - generic [ref=f1e192]:
+                - list [ref=f1e193]:
+                  - listitem [ref=f1e194]:
+                    - strong [ref=f1e195]: 기존 웹사이트에 코드 한 줄로 설치합니다
+                  - listitem [ref=f1e196]:
+                    - strong [ref=f1e197]: 고객 성함과 연락처를 받은 뒤 상담을 시작합니다
+                  - listitem [ref=f1e198]:
+                    - strong [ref=f1e199]: 견적·일정·예외 문의는 담당자에게 넘깁니다
+                - paragraph [ref=f1e200]: 사례 · 물류회사 맞춤 사내프로그램
+              - generic "상담창 화면 예시" [ref=f1e201]:
+                - generic [ref=f1e202]:
+                  - text: 비즈헬프 자동 상담
+                  - emphasis [ref=f1e203]: 24시간 안내 중
+                - generic [ref=f1e204]:
+                  - paragraph [ref=f1e205]: 에어컨 설치 문의요. 내일 방문 가능할까요?
+                  - paragraph [ref=f1e206]:
+                    - text: 네, 방문 가능합니다. 설치 전에는 실외기 자리와 배관 길이를 확인해 주세요. 방문 희망일과 연락처를 남겨 주시면 담당자가 내일 오전 중 일정을 확정해 드립니다.
+                    - generic [ref=f1e207]: 오후 11:42 · 견적과 확정 일정은 담당자가 안내합니다
+                - generic [ref=f1e208]:
+                  - generic [ref=f1e209]: 궁금한 내용을 입력해 주세요
+                  - generic [aria-hidden] [ref=f1e210]: ↑
+              - link "24시간 자동상담 지금 신청하기" [ref=f1e212] [cursor=pointer]:
+                - /url: /?service=chatbot#apply
+      - region [ref=f1e213]:
+        - generic [ref=f1e214]:
+          - figure "업무자동화 이걸 찾고 계셨다면 · 화물 배차·전표 자동화 프로그램 물류 자동화 전표는 매일 쌓이고, 배차는 매일 아침 다시 짭니다." [ref=f1e215]:
+            - generic [ref=f1e216]:
+              - generic [ref=f1e217]:
+                - 'img "도입 전: 전화와 전표 더미 속에서 배차를 짜는 담당자" [ref=f1e218]'
+                - generic [ref=f1e219]: 도입 전
+              - generic [ref=f1e220]:
+                - 'img "도입 후: 정리된 배차표를 확인하고 승인만" [ref=f1e221]'
+                - generic [ref=f1e222]: 도입 후
+              - generic [ref=f1e223]: 바꾼 것 · 배차 초안 자동화
+            - generic [ref=f1e224]:
+              - generic [ref=f1e225]: 업무자동화
+              - generic [ref=f1e226]: 이걸 찾고 계셨다면 · 화물 배차·전표 자동화 프로그램
+              - heading "물류 자동화" [level=2] [ref=f1e227]
+              - paragraph [ref=f1e228]: 전표는 매일 쌓이고, 배차는 매일 아침 다시 짭니다.
+          - generic [ref=f1e229]:
+            - paragraph [ref=f1e231]: 이런 분께. 운송 요청이 전화·카톡·엑셀로 흩어져 들어오고, 담당자 한 명이 전표 정리부터 배차까지 손으로 처리하는 운송·물류·도매 회사.
+            - generic [ref=f1e232]:
+              - list [ref=f1e233]:
+                - listitem [ref=f1e234]:
+                  - strong [ref=f1e235]: 전표와 엑셀 파일을 모아 형식을 맞춥니다
+                - listitem [ref=f1e236]:
+                  - strong [ref=f1e237]: 차량·기사·지역·시간 조건으로 배차 일정 초안을 만듭니다
+                - listitem [ref=f1e238]:
+                  - strong [ref=f1e239]: 확정된 배차를 기존 프로그램에 반영합니다
+              - generic [ref=f1e240]:
+                - link "물류 자동화 지금 신청하기" [ref=f1e241] [cursor=pointer]:
+                  - /url: /?service=logistics#apply
+                - link "단계별 구축 예시 보기" [ref=f1e242] [cursor=pointer]:
+                  - /url: /automation#logistics-flow
+      - region [ref=f1e243]:
+        - generic [ref=f1e244]:
+          - figure "업무자동화 이걸 찾고 계셨다면 · 설치·수리 예약과 일정 관리 설치·수리 업무 자동화 현장에 나가 있는 동안 사무실 전화는 아무도 받지 못합니다." [ref=f1e245]:
+            - generic [ref=f1e246]:
+              - generic [ref=f1e247]:
+                - 'img "도입 전: 작업 중에도 예약 전화를 받아야 하는 설치 기사" [ref=f1e248]'
+                - generic [ref=f1e249]: 도입 전
+              - generic [ref=f1e250]:
+                - 'img "도입 후: 작업에 집중하고, 일정은 자동으로 정리" [ref=f1e251]'
+                - generic [ref=f1e252]: 도입 후
+              - generic [ref=f1e253]: 바꾼 것 · 문의·일정 자동 정리
+            - generic [ref=f1e254]:
+              - generic [ref=f1e255]: 업무자동화
+              - generic [ref=f1e256]: 이걸 찾고 계셨다면 · 설치·수리 예약과 일정 관리
+              - heading "설치·수리 업무 자동화" [level=2] [ref=f1e257]
+              - paragraph [ref=f1e258]: 현장에 나가 있는 동안 사무실 전화는 아무도 받지 못합니다.
+          - generic [ref=f1e259]:
+            - paragraph [ref=f1e261]: 이런 분께. 에어컨·도배·방역·인테리어처럼 방문 문의, 일정 조율, 현장 기록, 견적, 정산이 한 사람 손에서 돌아가는 설치·수리 업체.
+            - generic [ref=f1e262]:
+              - list [ref=f1e263]:
+                - listitem [ref=f1e264]:
+                  - strong [ref=f1e265]: 방문 문의를 받아 서비스 지역과 준비 사항을 먼저 안내합니다
+                - listitem [ref=f1e266]:
+                  - strong [ref=f1e267]: 일정 조율과 현장 기록을 한 흐름으로 묶습니다
+                - listitem [ref=f1e268]:
+                  - strong [ref=f1e269]: 작업이 끝나면 견적과 정산 자료가 같이 만들어집니다
+              - link "설치·수리 자동화 지금 신청하기" [ref=f1e271] [cursor=pointer]:
+                - /url: /?service=field-service#apply
+      - region [ref=f1e272]:
+        - generic [ref=f1e273]:
+          - figure "업무자동화 이걸 찾고 계셨다면 · 고객 상담 이력·후속 연락 관리 영업·고객관리 자동화 신규 문의가 어디서 왔는지, 누가 언제 통화했는지, 다음 연락은 언제인지. 이 세 가지가 사람 기억이 아니라 기록에 남게 합니다." [ref=f1e274]:
+            - generic [ref=f1e275]:
+              - generic [ref=f1e276]:
+                - 'img "도입 전: 메모지와 명함 사이에서 후속 연락을 놓치는 팀장" [ref=f1e277]'
+                - generic [ref=f1e278]: 도입 전
+              - generic [ref=f1e279]:
+                - 'img "도입 후: 알림대로 연락하고 고객 기록은 한 곳에" [ref=f1e280]'
+                - generic [ref=f1e281]: 도입 후
+              - generic [ref=f1e282]: 바꾼 것 · 상담 이력·후속 알림
+            - generic [ref=f1e283]:
+              - generic [ref=f1e284]: 업무자동화
+              - generic [ref=f1e285]: 이걸 찾고 계셨다면 · 고객 상담 이력·후속 연락 관리
+              - heading "영업·고객관리 자동화" [level=2] [ref=f1e286]
+              - paragraph [ref=f1e287]: 신규 문의가 어디서 왔는지, 누가 언제 통화했는지, 다음 연락은 언제인지. 이 세 가지가 사람 기억이 아니라 기록에 남게 합니다.
+          - generic [ref=f1e288]:
+            - paragraph [ref=f1e290]: 이런 분께. 대리점, 프랜차이즈 본사, 대행사처럼 문의가 여러 채널로 들어오고 후속 연락이 자주 빠지는 영업 조직.
+            - generic [ref=f1e291]:
+              - list [ref=f1e292]:
+                - listitem [ref=f1e293]:
+                  - strong [ref=f1e294]: 들어온 문의를 유형별로 분류합니다
+                - listitem [ref=f1e295]:
+                  - strong [ref=f1e296]: 상담 이력과 고객 기록을 한 흐름으로 묶습니다
+                - listitem [ref=f1e297]:
+                  - strong [ref=f1e298]: 후속 연락 시점을 알려 줍니다
+              - link "영업·고객관리 자동화 지금 신청하기" [ref=f1e300] [cursor=pointer]:
+                - /url: /?service=sales-crm#apply
+      - region [ref=f1e301]:
+        - generic [ref=f1e302]:
+          - paragraph [ref=f1e303]: 제조업체 도입 시
+          - figure "업무자동화 이걸 찾고 계셨다면 · 견적서·발주서 자동 작성 견적·발주·문서·정산 자동화 같은 숫자를 세 번 옮겨 적는 동안 한 번은 틀립니다." [ref=f1e304]:
+            - generic [ref=f1e305]:
+              - generic [ref=f1e306]:
+                - 'img "도입 전: 영수증과 계산기로 야근하는 경리 담당" [ref=f1e307]'
+                - generic [ref=f1e308]: 도입 전
+              - generic [ref=f1e309]:
+                - 'img "도입 후: 정산 자료가 정리돼 제시간에 퇴근" [ref=f1e310]'
+                - generic [ref=f1e311]: 도입 후
+              - generic [ref=f1e312]: 바꾼 것 · 견적·정산 자동화
+            - generic [ref=f1e313]:
+              - generic [ref=f1e314]: 업무자동화
+              - generic [ref=f1e315]: 이걸 찾고 계셨다면 · 견적서·발주서 자동 작성
+              - heading "견적·발주·문서·정산 자동화" [level=2] [ref=f1e316]
+              - paragraph [ref=f1e317]: 같은 숫자를 세 번 옮겨 적는 동안 한 번은 틀립니다.
+          - generic [ref=f1e318]:
+            - paragraph [ref=f1e320]: 이런 분께. 문의가 들어오면 견적서를 손으로 쓰고, 확정되면 발주서를 다시 쓰고, 월말에 거래 내역과 증빙을 맞추느라 야근하는 회사.
+            - generic [ref=f1e321]:
+              - list [ref=f1e322]:
+                - listitem [ref=f1e323]:
+                  - strong [ref=f1e324]: "견적: 문의 내용을 표준 항목으로 모아 초안을 만듭니다"
+                - listitem [ref=f1e325]:
+                  - strong [ref=f1e326]: "발주: 확정된 요청을 발주 정보로 정리하고 진행 상태를 추적합니다"
+                - listitem [ref=f1e327]:
+                  - strong [ref=f1e328]: "문서·정산: 반복 양식을 채우고 거래 내역과 증빙을 대조합니다"
+              - generic [ref=f1e329]:
+                - link "견적·발주·정산 자동화 지금 신청하기" [ref=f1e330] [cursor=pointer]:
+                  - /url: /?service=quote#apply
+                - link "6종 업무자동화 상세" [ref=f1e331] [cursor=pointer]:
+                  - /url: /automation#products
+      - region [ref=f1e332]:
+        - generic [ref=f1e333]:
+          - figure "검색 노출 이걸 찾고 계셨다면 · 지역별 홈페이지·검색 노출 검색 노출 사이트 자동 생성 거리의 간판처럼, 검색 결과에도 지역마다 우리 페이지가 걸립니다." [ref=f1e334]:
+            - generic [ref=f1e335]:
+              - generic [ref=f1e336]:
+                - 'img "도입 전: 조용한 휴대폰만 바라보던 사장님" [ref=f1e337]'
+                - generic [ref=f1e338]: 도입 전
+              - generic [ref=f1e339]:
+                - 'img "도입 후: 지역 검색으로 들어온 문의가 이어짐" [ref=f1e340]'
+                - generic [ref=f1e341]: 도입 후
+              - generic [ref=f1e342]: 바꾼 것 · 지역별 검색 노출 사이트
+            - generic [ref=f1e343]:
+              - generic [ref=f1e344]: 검색 노출
+              - generic [ref=f1e345]: 이걸 찾고 계셨다면 · 지역별 홈페이지·검색 노출
+              - heading "검색 노출 사이트 자동 생성" [level=2] [ref=f1e346]
+              - paragraph [ref=f1e347]: 거리의 간판처럼, 검색 결과에도 지역마다 우리 페이지가 걸립니다.
+          - generic [ref=f1e348]:
+            - paragraph [ref=f1e350]: 이런 분께. 여러 지역에서 영업하지만 홈페이지는 하나뿐이고, 블로그는 바빠서 몇 달째 멈춰 있는 지역 서비스 업체와 프랜차이즈.
+            - generic [ref=f1e351]:
+              - list [ref=f1e352]:
+                - listitem [ref=f1e353]:
+                  - strong [ref=f1e354]: 키워드 하나로 홈페이지가, 지역마다 페이지가 자동으로 생깁니다
+                - listitem [ref=f1e355]:
+                  - strong [ref=f1e356]: 블로그·스레드에 콘텐츠가 꾸준히 올라가는 구조를 세팅합니다
+                - listitem [ref=f1e357]:
+                  - strong [ref=f1e358]: 고객이 체크만 하면 상담 문자가 완성되어 업체로 옵니다
+              - generic [ref=f1e359]:
+                - link "검색 노출 사이트 지금 신청하기" [ref=f1e360] [cursor=pointer]:
+                  - /url: /?service=general#apply
+                - link "실제 화면 보기" [ref=f1e361] [cursor=pointer]:
+                  - /url: https://builder.suriwiki.com/
+      - region [ref=f1e362]:
+        - generic [ref=f1e363]:
+          - figure "웹 제작 이걸 찾고 계셨다면 · 우리 업체 홈페이지 제작 사업소개 웹페이지 제작 실제로 운영 중인 사업소개 페이지의 첫 화면입니다." [ref=f1e364]:
+            - generic [ref=f1e365]:
+              - generic [ref=f1e366]:
+                - 'img "도입 전: 빈 화면 앞에서 막막하던 사장님" [ref=f1e367]'
+                - generic [ref=f1e368]: 도입 전
+              - generic [ref=f1e369]:
+                - 'img "도입 후: 완성된 우리 가게 홈페이지" [ref=f1e370]'
+                - generic [ref=f1e371]: 도입 후
+              - generic [ref=f1e372]: 바꾼 것 · 사업소개 페이지 제작
+            - generic [ref=f1e373]:
+              - generic [ref=f1e374]: 웹 제작
+              - generic [ref=f1e375]: 이걸 찾고 계셨다면 · 우리 업체 홈페이지 제작
+              - heading "사업소개 웹페이지 제작" [level=2] [ref=f1e376]
+              - paragraph [ref=f1e377]: 실제로 운영 중인 사업소개 페이지의 첫 화면입니다.
+          - generic [ref=f1e378]:
+            - paragraph [ref=f1e380]: 이런 분께. 상담봇을 붙일 홈페이지 자체가 없거나, 지금 페이지로는 문의가 들어오지 않는 사업자.
+            - generic [ref=f1e381]:
+              - list [ref=f1e382]:
+                - listitem [ref=f1e383]:
+                  - strong [ref=f1e384]: 업종과 브랜드에 맞는 화면 구성
+                - listitem [ref=f1e385]:
+                  - strong [ref=f1e386]: 모바일 반응형과 문의 버튼 연결
+                - listitem [ref=f1e387]:
+                  - strong [ref=f1e388]: 완성 후 자동 상담 시스템을 바로 설치할 수 있는 구조
+              - link "제작 서비스 자세히 보기" [ref=f1e390] [cursor=pointer]:
+                - /url: https://landing.bizhelp.kr/
+      - region [ref=f1e391]:
+        - generic [ref=f1e392]:
+          - figure "교육 이걸 찾고 계셨다면 · 업무 자동화 직접 배우기 직접 만들기 교육 맡기는 것을 넘어, 직접 운영하는 회사로. 내 회사 사례로 실습하고, 교육이 끝나면 바로 운영합니다." [ref=f1e393]:
+            - generic [ref=f1e394]:
+              - generic [ref=f1e395]:
+                - 'img "도입 전: 처음 보는 도구 앞에서 막힌 담당자" [ref=f1e396]'
+                - generic [ref=f1e397]: 도입 전
+              - generic [ref=f1e398]:
+                - 'img "도입 후: 교육 후 자동화를 직접 돌리는 담당자" [ref=f1e399]'
+                - generic [ref=f1e400]: 도입 후
+              - generic [ref=f1e401]: 바꾼 것 · 직접 만들기 교육
+            - generic [ref=f1e402]:
+              - generic [ref=f1e403]: 교육
+              - generic [ref=f1e404]: 이걸 찾고 계셨다면 · 업무 자동화 직접 배우기
+              - heading "직접 만들기 교육" [level=2] [ref=f1e405]
+              - paragraph [ref=f1e406]: 맡기는 것을 넘어, 직접 운영하는 회사로. 내 회사 사례로 실습하고, 교육이 끝나면 바로 운영합니다.
+          - generic [ref=f1e407]:
+            - paragraph [ref=f1e409]: 이런 분께. 외주에 계속 돈을 쓰기보다 담당자 한 명이 자동화 도구를 익혀 사이트·발행 자동화를 직접 굴리고 싶은 대표와 실무자.
+            - generic [ref=f1e410]:
+              - list [ref=f1e411]:
+                - listitem [ref=f1e412]:
+                  - strong [ref=f1e413]: 키워드 선정에서 사이트 생성, 발행, 현황 확인까지 한 흐름
+                - listitem [ref=f1e414]:
+                  - strong [ref=f1e415]: 소수 실습
+                - listitem [ref=f1e416]:
+                  - strong [ref=f1e417]: 이후 확장은 스스로
+              - link "직접 만들기 교육 지금 신청하기" [ref=f1e419] [cursor=pointer]:
+                - /url: "#apply"
+      - region [ref=f1e420]:
+        - generic [ref=f1e421]:
+          - figure "운영 지원 이걸 찾고 계셨다면 · 자동화 유지보수·매장별 대시보드 월 유지관리 자동화는 실제 업무가 바뀌면 함께 바뀌어야 합니다. 양식이 바뀌고, 규칙이 바뀌고, 사람이 바뀝니다." [ref=f1e422]:
+            - generic [ref=f1e423]:
+              - generic [ref=f1e424]:
+                - 'img "도입 전: 오류 알림에 당황하던 대표" [ref=f1e425]'
+                - generic [ref=f1e426]: 도입 전
+              - generic [ref=f1e427]:
+                - 'img "도입 후: 점검과 수정이 끝난 정상 화면을 확인" [ref=f1e428]'
+                - generic [ref=f1e429]: 도입 후
+              - generic [ref=f1e430]: 바꾼 것 · 월 유지관리
+            - generic [ref=f1e431]:
+              - generic [ref=f1e432]: 운영 지원
+              - generic [ref=f1e433]: 이걸 찾고 계셨다면 · 자동화 유지보수·매장별 대시보드
+              - heading "월 유지관리" [level=2] [ref=f1e434]
+              - paragraph [ref=f1e435]: 자동화는 실제 업무가 바뀌면 함께 바뀌어야 합니다. 양식이 바뀌고, 규칙이 바뀌고, 사람이 바뀝니다.
+          - generic [ref=f1e436]:
+            - generic [ref=f1e437]:
+              - paragraph [ref=f1e438]: 이런 분께. 구축은 끝났지만 오류가 났을 때 봐 줄 사람이 없고, 업무 양식이 바뀔 때마다 고칠 손이 필요한 회사.
+              - generic [aria-hidden] [ref=f1e439]:
+                - paragraph [ref=f1e440]: 자동 흐름
+                - generic [ref=f1e442]:
+                  - generic [ref=f1e443]: "1"
+                  - generic [ref=f1e444]: 실행 상태 점검
+                - generic [ref=f1e446]:
+                  - generic [ref=f1e447]: AI
+                  - generic [ref=f1e448]: 양식·규칙 반영
+                - generic [ref=f1e450]:
+                  - generic [ref=f1e451]: "3"
+                  - generic [ref=f1e452]: 매장별 대시보드
+                - paragraph [ref=f1e463]: 처리 현황 · 실시간
+            - generic [ref=f1e464]:
+              - list [ref=f1e465]:
+                - listitem [ref=f1e466]:
+                  - strong [ref=f1e467]: 정기 실행 상태와 오류 점검
+                - listitem [ref=f1e468]:
+                  - strong [ref=f1e469]: 업무 양식과 규칙 변경 반영
+                - listitem [ref=f1e470]:
+                  - strong [ref=f1e471]: 담당자 문의와 사용 지원, 개선 항목 정리
+                - listitem [ref=f1e472]:
+                  - strong [ref=f1e473]: 매장·지점별 실시간 대시보드로 한눈에 확인
+                - listitem [ref=f1e474]:
+                  - strong [ref=f1e475]: 반복되는 문제점을 찾아 개선 방향 제안
+              - link "월 유지관리 지금 신청하기" [ref=f1e477] [cursor=pointer]:
+                - /url: /?service=maintenance#apply
+    - region [ref=f1e478]:
+      - heading "진단부터 인수인계까지" [level=2] [ref=f1e479]
+      - generic [aria-hidden] [ref=f1e480]:
+        - generic [ref=f1e481]:
+          - generic [ref=f1e482]: 1단계 · 진단
+          - text: 1일 이내
+        - generic [ref=f1e483]:
+          - generic [ref=f1e484]: 2단계 · 견적
+          - text: 2~3일
+        - generic [ref=f1e485]:
+          - generic [ref=f1e486]: 3단계 · 구축·검증
+          - text: 2~4주
+        - generic [ref=f1e487]:
+          - generic [ref=f1e488]: 4단계 · 교육
+          - text: 1~2일
+        - generic [ref=f1e489]:
+          - generic [ref=f1e490]: 5단계 · 유지관리
+          - text: 매월
+      - generic [ref=f1e491]:
+        - paragraph [ref=f1e492]:
+          - generic [ref=f1e493]: 진단 상담
+          - text: 반복 업무, 사용 도구, 처리량과 불편한 지점을 듣습니다.
+        - paragraph [ref=f1e494]:
+          - generic [ref=f1e495]: 범위 확정과 견적
+          - text: 자동화할 단계와 사람이 확인할 단계를 정하고 견적서를 보내드립니다.
+        - paragraph [ref=f1e496]:
+          - generic [ref=f1e497]: 구축과 검증
+          - text: 업무 1개 기준입니다. 한 업무를 먼저 자동화하고 실제 자료로 결과를 확인한 뒤 예외를 조정합니다.
+        - paragraph [ref=f1e498]:
+          - generic [ref=f1e499]: 운영 교육·인수인계
+          - text: 담당자가 직접 실행하고 수정할 수 있도록 인수인계 문서와 함께 넘깁니다.
+        - paragraph [ref=f1e500]:
+          - generic [ref=f1e501]: 월 유지관리
+          - text: 실행 상태를 점검하고 양식·규칙 변경을 반영합니다. 원하실 때만 진행합니다.
+      - paragraph [ref=f1e502]: 보통 3~5주 상담부터 실제 업무 투입까지 걸리는 기간입니다. 업무 범위와 연동할 프로그램 수에 따라 달라질 수 있습니다.
+    - region [ref=f1e503]:
+      - heading "이 시스템으로 지금 운영 중입니다" [level=2] [ref=f1e504]
+      - generic [ref=f1e505]:
+        - paragraph [ref=f1e506]:
+          - strong [ref=f1e507]: "8"
+          - generic [ref=f1e508]: 운영 중인 키워드 사이트
+        - paragraph [ref=f1e509]:
+          - strong [ref=f1e510]: "151"
+          - generic [ref=f1e511]: 자동 생성된 지역 페이지
+        - paragraph [ref=f1e512]:
+          - strong [ref=f1e513]: "37"
+          - generic [ref=f1e514]: 선택 가능한 지역
+        - paragraph [ref=f1e515]:
+          - strong [ref=f1e516]: 매일
+          - generic [ref=f1e517]: 자동 갱신
+        - paragraph [ref=f1e518]:
+          - generic [ref=f1e519]: 수리위키 사이트빌더, 배포 시점의 실제 수치
+          - link "실제 화면 보기" [ref=f1e520] [cursor=pointer]:
+            - /url: https://builder.suriwiki.com/
+            - text: 실제 화면 보기
+            - generic [aria-hidden] [ref=f1e521]: ↗
+        - paragraph [ref=f1e522]:
+          - generic [ref=f1e523]: 관리 화면 예시
+          - link "대시보드 데모" [ref=f1e524] [cursor=pointer]:
+            - /url: https://admin.suriwiki.com/demo/
+            - text: 대시보드 데모
+            - generic [aria-hidden] [ref=f1e525]: ↗
+    - region [ref=f1e526]:
+      - generic [ref=f1e527]:
+        - generic [ref=f1e529]:
+          - heading "어디부터 자동화할까요" [level=2] [ref=f1e530]
+          - paragraph [ref=f1e531]: 가장 시간이 많이 드는 일과 지금 쓰는 도구를 알려주세요. 자동화 시작 범위와 구축 방식을 함께 살펴봅니다. 견적만 받아 보셔도 괜찮습니다.
+        - generic [ref=f1e533]:
+          - generic [ref=f1e534]:
+            - text: 성함
+            - generic [ref=f1e535]: 필수
+            - textbox "성함 필수" [ref=f1e536]
+          - generic [ref=f1e537]:
+            - text: 연락처
+            - generic [ref=f1e538]: 필수
+            - textbox "연락처 필수" [ref=f1e539]
+          - generic [ref=f1e540]:
+            - text: 회사·업종
+            - textbox "회사·업종" [ref=f1e541]
+          - generic [ref=f1e542]:
+            - text: 규모
+            - combobox "규모" [ref=f1e543]:
+              - option "1인" [selected]
+              - option "2~5명"
+              - option "6~20명"
+              - option "20명 이상"
+              - option "대행사·프랜차이즈"
+          - generic [ref=f1e544]:
+            - text: 상담 분야
+            - combobox "상담 분야" [ref=f1e545]:
+              - option "업무자동화" [selected]
+              - option "마케팅 자동화"
+          - generic [ref=f1e546]:
+            - text: 관심 업무
+            - combobox "관심 업무" [ref=f1e547]:
+              - option "아직 정하지 못했어요" [selected]
+              - option "자동 상담 시스템"
+              - option "물류 업무"
+              - option "설치·수리 업무"
+              - option "영업·고객관리"
+              - option "견적"
+              - option "발주"
+              - option "고객응대"
+              - option "문서처리"
+              - option "정산"
+              - option "자동화 에이전트"
+              - option "월 유지관리"
+              - option "홈페이지·랜딩페이지 무료제작"
+          - group "원하는 방식" [ref=f1e548]:
+            - generic [ref=f1e550]:
+              - generic [ref=f1e551] [cursor=pointer]:
+                - radio "자동화 구축" [checked] [ref=f1e552]
+                - text: 자동화 구축
+              - generic [ref=f1e553] [cursor=pointer]:
+                - radio "직접 만들기 교육" [ref=f1e554]
+                - text: 직접 만들기 교육
+          - generic [ref=f1e555]:
+            - text: 희망 일정
+            - textbox "희망 일정" [ref=f1e556]:
+              - /placeholder: "예: 다음 주 화요일 오후 (선택)"
+          - generic [ref=f1e557]:
+            - text: 현재 업무·사용 도구·문의 내용
+            - textbox "현재 업무·사용 도구·문의 내용" [ref=f1e558]
+          - paragraph [ref=f1e559]: 버튼을 누르면 기기의 문자·메일 앱이 열리거나 카카오톡에 붙여넣을 문구가 복사됩니다. 자동 제출되지는 않습니다.
+          - generic [ref=f1e560]:
+            - button "문자로 상담 요청" [ref=f1e561] [cursor=pointer]
+            - button "카카오톡용 문구 복사" [ref=f1e562] [cursor=pointer]
+            - button "이메일로 상담 요청" [ref=f1e563] [cursor=pointer]
+    - region [ref=f1e564]:
+      - figure "상담신청 어디부터 자동화할지 모르겠다면 가장 오래 걸리는 업무 하나만 적어 주세요. 범위와 견적을 함께 정합니다. 평일 오전 중 애드블스가 직접 회신하며, 상담 내용은 견적 외의 용도로 쓰지 않습니다. 지금 상담신청" [ref=f1e566]:
+        - img "밝은 사무실의 안내 직원" [ref=f1e567]
+        - generic [ref=f1e568]:
+          - generic [ref=f1e569]: 상담신청
+          - heading "어디부터 자동화할지 모르겠다면" [level=2] [ref=f1e570]
+          - paragraph [ref=f1e571]: 가장 오래 걸리는 업무 하나만 적어 주세요. 범위와 견적을 함께 정합니다. 평일 오전 중 애드블스가 직접 회신하며, 상담 내용은 견적 외의 용도로 쓰지 않습니다.
+          - link "지금 상담신청" [ref=f1e572] [cursor=pointer]:
+            - /url: "#apply"
+  - contentinfo [ref=f1e573]:
+    - generic [ref=f1e574]:
+      - generic [ref=f1e575]:
+        - paragraph [ref=f1e576]:
+          - strong [ref=f1e577]: On비즈헬프
+          - text: · 애드블스가 운영합니다. 24시간 자동 상담 시스템 설치, 물류·설치수리·영업·고객관리 업무자동화 구축, 검색 노출 사이트 자동 생성, 직접 만들기 교육.
+        - paragraph [ref=f1e578]: 평일 오전 회신 · 견적만 받아 보셔도 됩니다
+      - paragraph [ref=f1e579]:
+        - link "맨 위로" [ref=f1e580] [cursor=pointer]:
+          - /url: "#h1"
+    - generic [ref=f1e581]:
+      - link "전화 상담 010-5516-0301" [ref=f1e582] [cursor=pointer]:
+        - /url: tel:010-5516-0301
+      - generic [ref=f1e583]:
+        - paragraph [ref=f1e584]:
+          - link "자동화 상세" [ref=f1e585] [cursor=pointer]:
+            - /url: /automation
+          - text: ·
+          - link "블로그" [ref=f1e586] [cursor=pointer]:
+            - /url: /blog/
+          - text: ·
+          - link "개인정보처리방침" [ref=f1e587] [cursor=pointer]:
+            - /url: /privacy
+          - text: ·
+          - link "비즈헬프" [ref=f1e588] [cursor=pointer]:
+            - /url: https://bizhelp.kr/
+          - text: ·
+          - link "사업소개 페이지 제작" [ref=f1e589] [cursor=pointer]:
+            - /url: https://landing.bizhelp.kr/
+        - paragraph [ref=f1e590]: 대한민국 · 2026
+  - button "24시간 자동 상담 열기" [ref=f1e592] [cursor=pointer]:
+    - generic [ref=f1e593]: 24시간 자동 상담
