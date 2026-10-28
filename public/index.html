@@ -97,7 +97,7 @@
       <p class="voice-rec" aria-hidden="true"><i></i>자막</p>
       <blockquote>
         <p class="voice-line" aria-hidden="true"><span class="voice-t">이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!</span><span class="voice-caret"></span></p>
-        <ul class="sr"><li>“이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!” 물류회사 사장님</li><li>“요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?” 도소매 유통 사장님</li><li>“밤에 온 문의가 아침엔 벌써 다 정리돼 있네?” 필라테스 스튜디오 원장님</li><li>“직원 안 늘렸는데, 주문이 늘어도 끄떡없네.” 쇼핑몰 사장님</li><li>“퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.” 학원 원장님</li></ul>
+        <ul class="sr"><li>“이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!” 물류회사 사장님</li><li>“요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?” 도소매 유통 사장님</li><li>“단순 작업을 이렇게 맡기니까, 직원들 야근이 확 줄었네!” 휴대폰 매장 사장님</li><li>“직원 안 늘렸는데, 주문이 늘어도 끄떡없네.” 쇼핑몰 사장님</li><li>“퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.” 학원 원장님</li></ul>
       </blockquote>
       <figcaption class="voice-who" aria-hidden="true">물류회사 사장님</figcaption>
     </figure>
@@ -561,7 +561,7 @@
 // 자막 받아쓰기: 한 글자씩 타이핑 → 잠시 멈춤 → 다음 마디
 (function(){
   var box = document.querySelector('.voice-bubble'); if (!box) return;
-  var L = [["이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!","물류회사 사장님"],["요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?","도소매 유통 사장님"],["밤에 온 문의가 아침엔 벌써 다 정리돼 있네?","필라테스 스튜디오 원장님"],["직원 안 늘렸는데, 주문이 늘어도 끄떡없네.","쇼핑몰 사장님"],["퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.","학원 원장님"]];
+  var L = [["이거 3명이 하던 건데, 이제 혼자서도 거뜬하네!","물류회사 사장님"],["요즘 AI 때문에 직원들도 자른다더니, 이런 거였구나?","도소매 유통 사장님"],["단순 작업을 이렇게 맡기니까, 직원들 야근이 확 줄었네!","휴대폰 매장 사장님"],["직원 안 늘렸는데, 주문이 늘어도 끄떡없네.","쇼핑몰 사장님"],["퇴근하고 휴대폰 안 들여다본 게 얼마 만이야.","학원 원장님"]];
   var t = box.querySelector('.voice-t'), who = box.querySelector('.voice-who'), media = [].slice.call(box.querySelectorAll('.voice-media img'));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var k = 0, i = 0, on = false, timer = null;
