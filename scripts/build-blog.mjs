@@ -104,7 +104,7 @@ const leadDialog = `<dialog class="lead" id="lead-dialog" aria-labelledby="lead-
 </dialog>`;
 
 const foot = `<footer class="blog-foot">
-  <p><strong>On비즈헬프</strong> · 애드블스 · <a href="tel:010-5516-0301">010-5516-0301</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p><strong>On비즈헬프</strong> · 애드블스 · <a href="tel:010-5516-0301">010-5516-0301</a> · <a href="https://www.threads.com/@bizhelp.kr" target="_blank" rel="noopener">스레드</a> · <a href="https://www.instagram.com/bizhelp.kr/" target="_blank" rel="noopener">인스타그램</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>
 ${leadDialog}
 <script src="/blog.js?v=${V}" defer></script>
