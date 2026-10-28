@@ -26,7 +26,7 @@ function syncKnowledgeMdToJs() {
   // 템플릿 리터럴 내 백틱과 $ 이스케이프
   const escaped = content.replace(/`/g, '\\`').replace(/\$/g, '\\$');
   const jsContent = `/**
- * 비즈헬프 On & 애드블스 사업 지식베이스 (자동 생성됨)
+ * On비즈헬프 & 애드블스 사업 지식베이스 (자동 생성됨)
  * 원본: chat/knowledge.md
  * 동기화 일시: ${new Date().toISOString()}
  */

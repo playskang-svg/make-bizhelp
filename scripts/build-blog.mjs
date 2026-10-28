@@ -41,14 +41,14 @@ const head = (title, desc, url, extra = '') => `<!doctype html>
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="비즈헬프 On">
+<meta property="og:site_name" content="On비즈헬프">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/img/og-hook-v2.png">
+<meta property="og:image" content="${SITE}/img/og-hook-v3.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}/img/og-hook-v2.png">
+<meta name="twitter:image" content="${SITE}/img/og-hook-v3.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v=20261028t">
 <link rel="stylesheet" href="/blog.css?v=${V}">
@@ -56,7 +56,7 @@ ${extra}</head>
 <body class="blog">
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
-  <a class="logo" href="/" aria-label="비즈온 홈">비즈<b>On</b></a>
+  <a class="logo" href="/" aria-label="On비즈헬프 홈"><b>On</b>비즈헬프</a>
   <nav class="nav" aria-label="메인 메뉴">
     <a href="/#services" data-ico="box">서비스</a>
     <a href="/#case" data-ico="layout">적용 사례</a>
@@ -104,7 +104,7 @@ const leadDialog = `<dialog class="lead" id="lead-dialog" aria-labelledby="lead-
 </dialog>`;
 
 const foot = `<footer class="blog-foot">
-  <p><strong>비즈헬프 On</strong> · 애드블스 · <a href="tel:010-5516-0301">010-5516-0301</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p><strong>On비즈헬프</strong> · 애드블스 · <a href="tel:010-5516-0301">010-5516-0301</a> · <a href="/privacy">개인정보처리방침</a></p>
 </footer>
 ${leadDialog}
 <script src="/blog.js?v=${V}" defer></script>
@@ -116,9 +116,9 @@ function postPage(p, related) {
   const url = `${SITE}/blog/${p.slug}/`;
   const [svcName] = SERVICES[p.service];
   const max = Math.max(1, ...(p.bars || []).flatMap(b => [b.before, b.after]));
-  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: `${SITE}/img/og-hook-v2.png`, author: { '@type': 'Organization', name: '비즈헬프 On' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: `${SITE}/img/og-hook-v3.png`, author: { '@type': 'Organization', name: 'On비즈헬프' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
   const faqLd = p.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c')}</script>\n` : '';
-  return head(`${p.title} | 비즈헬프 On 블로그`, p.summary, url, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n${faqLd}`) + `
+  return head(`${p.title} | On비즈헬프 블로그`, p.summary, url, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n${faqLd}`) + `
 <main class="post" data-svc="${p.service}">
   <nav class="crumb" aria-label="위치"><a href="/blog/">블로그</a> › <a href="/blog/?c=${encodeURIComponent(p.cat)}">${p.cat}</a> › <span>${esc(svcName)}</span></nav>
   <p class="post-tags"><span class="tag tag-${CATS.indexOf(p.cat)}">${p.cat}</span><span class="tag">${esc(svcName)}</span></p>
@@ -184,7 +184,7 @@ function indexPage(posts) {
     <span class="card-body"><span class="post-tags"><span class="tag tag-${CATS.indexOf(p.cat)}">${p.cat}</span><span class="tag">${esc(SERVICES[p.service][0])}</span></span>
     <strong class="card-t">${esc(p.title)}</strong><span class="card-s">${esc(p.summary)}</span></span>
   </a>`).join('\n  ');
-  return head('비즈헬프 On 블로그 | 업무자동화 사례·노하우·효과', '24시간 자동 상담, 물류·설치수리·영업·견적 업무자동화의 적용 사례와 노하우, 도입 효과를 인포그래픽으로 정리했습니다.', url) + `
+  return head('On비즈헬프 블로그 | 업무자동화 사례·노하우·효과', '24시간 자동 상담, 물류·설치수리·영업·견적 업무자동화의 적용 사례와 노하우, 도입 효과를 인포그래픽으로 정리했습니다.', url) + `
 <main class="blog-index">
   <h1>업무자동화 블로그</h1>
   <p class="lead-in">사례 · 노하우 · 효과를 한눈에 보이게 정리했습니다.</p>

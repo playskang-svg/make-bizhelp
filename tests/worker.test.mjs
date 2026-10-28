@@ -50,7 +50,7 @@ test('chat sends bounded business context to Anthropic and returns text without 
     assert.equal(options.headers['x-api-key'], 'test-key-never-deployed');
     assert.equal(options.headers.authorization, undefined);
     const payload = JSON.parse(options.body);
-    assert.match(payload.system, /비즈헬프 On/);
+    assert.match(payload.system, /On비즈헬프/);
     assert.match(payload.system, /견적/);
     assert.match(payload.system, /자동 발송 가능 여부는 진단 후 판단/);
     assert.deepEqual(payload.messages, [{ role: 'user', content: '견적 업무를 자동화하고 싶습니다' }]);

@@ -972,3 +972,35 @@ body .make-chat button:focus-visible,body .make-chat a:focus-visible,body .make-
 @media (prefers-reduced-motion:reduce){.seek{animation:none;opacity:1}}.any-pc{margin-top:18px;font-size:clamp(1rem,.95rem + .3vw,1.1875rem);line-height:1.55;color:rgba(255,255,255,.82);opacity:0;animation:fade .7s .35s var(--ease) forwards}
 .any-pc b{color:#fff;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--accent) 55%,transparent)}
 @media (prefers-reduced-motion:reduce){.any-pc{animation:none;opacity:1}}
+/* 자막 말풍선 (voice) */
+.voice{position:relative;padding:clamp(56px,8vw,120px) 0 clamp(24px,4vw,56px)}
+.voice-k{margin:0 0 18px;font-size:var(--step-small);font-weight:700;color:var(--accent);letter-spacing:.02em}
+.voice-bubble{position:relative;margin:0;padding:clamp(28px,4.5vw,64px) clamp(24px,5vw,72px) clamp(26px,4vw,52px);border-radius:var(--r-xl);background:rgba(255,255,255,.5);border:1px solid rgba(17,17,17,.07);box-shadow:0 30px 80px -40px rgba(17,17,17,.35);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.voice-bubble::after{content:"";position:absolute;left:clamp(40px,7vw,96px);bottom:-22px;width:44px;height:44px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg) skew(12deg,12deg);border-bottom-right-radius:8px;backdrop-filter:inherit;-webkit-backdrop-filter:inherit}
+.voice blockquote{margin:0}
+.voice-line{margin:0;min-height:2.7em;font-size:clamp(1.75rem,1rem + 3.4vw,3.75rem);font-weight:800;line-height:1.35;letter-spacing:-.025em;color:var(--ink);transition:opacity .45s var(--ease),filter .45s var(--ease)}
+.voice-caret{display:inline-block;width:.08em;height:1em;margin-left:.06em;vertical-align:-.12em;background:var(--accent);animation:caret 1s steps(1) infinite}
+.voice-bubble.typing .voice-caret{animation:none}
+.voice-who{margin-top:18px;font-size:var(--step-small);font-weight:600;color:var(--muted);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.voice-who::before{content:"— "}
+.voice-bubble.done .voice-who{opacity:1;transform:none}
+.voice-bubble.out .voice-line,.voice-bubble.out .voice-who{opacity:0;filter:blur(6px)}
+.voice-rec{position:absolute;top:clamp(14px,2vw,22px);right:clamp(16px,2.4vw,28px);margin:0;display:flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.voice-rec i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.voice-bubble.typing .voice-rec i{background:var(--accent);animation:rec .9s ease-in-out infinite}
+@keyframes caret{50%{opacity:0}}
+@keyframes rec{50%{opacity:.25}}
+@media (max-width:640px){.voice-line{min-height:4.05em}}
+@media (prefers-reduced-motion:reduce){.voice-caret{display:none}.voice-who{opacity:1;transform:none}}
+
+/* 상단 프로모션 띠 */
+.promo{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px var(--m);background:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--accent-deep));color:#fff;text-decoration:none;font-size:clamp(.9375rem,.88rem + .3vw,1.0625rem);font-weight:700;line-height:1.35;text-align:center;overflow:hidden}
+.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-100%);animation:promo-shine 3.2s 1s ease-in-out infinite}
+.promo-b{flex:none;padding:3px 10px;border-radius:var(--r-pill);background:#fff;color:var(--accent);font-size:.8125rem;font-weight:800;animation:promo-pop 1.6s ease-in-out infinite}
+.promo-t b{color:#ffe066}
+.promo-go{flex:none;padding:4px 12px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.6);font-size:.875rem}
+.promo:hover .promo-go,.promo:focus-visible .promo-go{background:#fff;color:var(--accent)}
+@keyframes promo-shine{60%,100%{transform:translateX(100%)}}
+@keyframes promo-pop{50%{transform:scale(1.08)}}
+@media (max-width:640px){.promo{gap:6px 8px;padding:9px 12px}.promo-go{display:none}}
+@media (prefers-reduced-motion:reduce){.promo::after,.promo-b{animation:none}}
