@@ -21,6 +21,9 @@ const SERVICES = {
   ai: ['AI 활용 정보', '/?service=general#apply'],
 };
 const CATS = ['사례', '노하우', '효과', 'AI정보'];
+// 글별 공유 카드(scripts/build-og.mjs 생성). 없으면 공통 카드.
+const OG = await fs.readFile(path.join(ROOT, 'blog', 'og.json'), 'utf8').then(JSON.parse, () => ({}));
+const ogOf = (slug) => SITE + (OG[slug] || '/img/og-hook-v4.png');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -32,7 +35,7 @@ function check(p) {
   if (!SERVICES[p.service]) throw new Error(`${p.slug}: service ${p.service}`);
 }
 
-const head = (title, desc, url, extra = '') => `<!doctype html>
+const head = (title, desc, url, extra = '', og = ogOf()) => `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -45,11 +48,11 @@ const head = (title, desc, url, extra = '') => `<!doctype html>
 <meta property="og:site_name" content="비즈헬프온">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/img/og-hook-v4.png">
+<meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}/img/og-hook-v4.png">
+<meta name="twitter:image" content="${og}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css?v=20261029i">
 <link rel="stylesheet" href="/blog.css?v=${V}">
@@ -121,9 +124,9 @@ function postPage(p, related) {
   const url = `${SITE}/blog/${p.slug}/`;
   const [svcName] = SERVICES[p.service];
   const max = Math.max(1, ...(p.bars || []).flatMap(b => [b.before, b.after]));
-  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: `${SITE}/img/og-hook-v4.png`, author: { '@type': 'Organization', name: '비즈헬프온' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: ogOf(p.slug), author: { '@type': 'Organization', name: '비즈헬프온' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
   const faqLd = p.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c')}</script>\n` : '';
-  return head(`${p.title} | 비즈헬프온 블로그`, p.summary, url, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n${faqLd}`) + `
+  return head(`${p.title} | 비즈헬프온 블로그`, p.summary, url, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n${faqLd}`, ogOf(p.slug)) + `
 <main class="post" data-svc="${p.service}">
   <nav class="crumb" aria-label="위치"><a href="/blog/">블로그</a> › <a href="/blog/?c=${encodeURIComponent(p.cat)}">${p.cat}</a> › <span>${esc(svcName)}</span></nav>
   <p class="post-tags"><span class="tag tag-${CATS.indexOf(p.cat)}">${p.cat}</span><span class="tag">${esc(svcName)}</span></p>
