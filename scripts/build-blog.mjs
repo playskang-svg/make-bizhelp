@@ -124,14 +124,14 @@ function postPage(p, related) {
   const url = `${SITE}/blog/${p.slug}/`;
   const [svcName] = SERVICES[p.service];
   const max = Math.max(1, ...(p.bars || []).flatMap(b => [b.before, b.after]));
-  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: DATE, dateModified: DATE, inLanguage: 'ko', mainEntityOfPage: url, image: ogOf(p.slug), author: { '@type': 'Organization', name: '비즈헬프온' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, keywords: p.keyword, datePublished: dateOf(p), dateModified: dateOf(p), inLanguage: 'ko', mainEntityOfPage: url, image: ogOf(p.slug), author: { '@type': 'Organization', name: '비즈헬프온' }, publisher: { '@type': 'Organization', name: '애드블스', url: 'https://bizhelp.kr/' } };
   const faqLd = p.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c')}</script>\n` : '';
   return head(`${p.title} | 비즈헬프온 블로그`, p.summary, url, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n${faqLd}`, ogOf(p.slug)) + `
 <main class="post" data-svc="${p.service}">
   <nav class="crumb" aria-label="위치"><a href="/blog/">블로그</a> › <a href="/blog/?c=${encodeURIComponent(p.cat)}">${p.cat}</a> › <span>${esc(svcName)}</span></nav>
   <p class="post-tags"><span class="tag tag-${CATS.indexOf(p.cat)}">${p.cat}</span><span class="tag">${esc(svcName)}</span></p>
   <h1>${esc(p.title)}</h1>
-  <p class="post-meta"><time datetime="${DATE}">${DATE.replace(/-/g, '.')}</time> · ${esc(p.keyword)}</p>
+  <p class="post-meta"><time datetime="${dateOf(p)}">${dateOf(p).replace(/-/g, '.')}</time> · ${esc(p.keyword)}</p>
   ${shareBar('위')}
 
   <aside class="callout"><b>핵심 한 줄 요약</b><p>${esc(p.summary)}</p></aside>
@@ -223,6 +223,14 @@ posts.forEach(check);
 const dup = posts.map(p => p.slug).filter((s, i, a) => a.indexOf(s) !== i);
 if (dup.length) throw new Error(`slug 중복: ${dup.join(', ')}`);
 
+// 기존 글 발행일 보존: 재생성 전에 이전 HTML의 datePublished 를 읽어 둔다(새 글만 DATE)
+const KEEP = {};
+for (const p of posts) {
+  if (p.date) { KEEP[p.slug] = p.date; continue; }
+  try { const old = await fs.readFile(path.join(OUT, p.slug, 'index.html'), 'utf8'); const m = old.match(/"datePublished":"(\d{4}-\d{2}-\d{2})"/); if (m) KEEP[p.slug] = m[1]; } catch {}
+}
+const dateOf = (p) => KEEP[p.slug] || DATE;
+
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(OUT, { recursive: true });
 await fs.writeFile(path.join(OUT, 'index.html'), indexPage(posts));
@@ -237,7 +245,7 @@ for (const [i, p] of posts.entries()) {
 const smPath = path.join(ROOT, 'public', 'sitemap.xml');
 let sm = await fs.readFile(smPath, 'utf8');
 sm = sm.replace(/\s*<!-- blog -->[\s\S]*<!-- \/blog -->/, '');
-const entries = [`${SITE}/blog/`, ...posts.map(p => `${SITE}/blog/${p.slug}/`)].map(u => `  <url><loc>${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n');
+const entries = [[`${SITE}/blog/`, DATE], ...posts.map(p => [`${SITE}/blog/${p.slug}/`, dateOf(p)])].map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n');
 sm = sm.replace('</urlset>', `  <!-- blog -->\n${entries}\n  <!-- /blog -->\n</urlset>`);
 await fs.writeFile(smPath, sm);
 console.log(`블로그 ${posts.length}개 생성 → public/blog/`);
